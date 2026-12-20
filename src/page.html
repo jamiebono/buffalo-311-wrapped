@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buffalo 311 Wrapped 2026</title>
+<meta name="claude:search" content="A year-in-review of Buffalo, New York's 2026 311 service requests, told as tap-through story cards in the style of a music-streaming wrapped recap. Swipe or tap through bold full-screen color cards: the total, the number one request, the busiest day, seasons, a 24-hour clock, response speed, neighborhood signatures, storms and a playful city personality. All numbers come from the city's open data portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1b52;--blue:#1d4ed8;--gold:#ffc72c;--red:#e8342b;--pink:#ff5fa2;--lime:#c6f432;--cream:#f6f1e4;--ice:#bfe3ff;--ink:#0b1230}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:52px 22px 92px;background:radial-gradient(circle at 100% 0,var(--s) 0 34vmin,transparent calc(34vmin + 1px)),radial-gradient(circle at 0 100%,var(--s2,var(--s)) 0 22vmin,transparent calc(22vmin + 1px)),var(--b);color:var(--f);display:flex;overflow-x:clip}
+.c{position:relative;z-index:1;width:100%;max-width:1000px;margin:auto}
+h1,h2,.big,.x{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,9vw,84px)}
+h2{font-size:clamp(32px,6vw,52px);max-width:18ch}
+.big{font-size:clamp(84px,21vw,220px);line-height:.92}
+.k{font-weight:800;font-size:15px;margin:0 0 12px}
+p{margin:12px 0;max-width:54ch;font-size:17px}
+small,.note{font-size:13px;opacity:.85}
+.chip{display:inline-block;background:var(--f);color:var(--b);font-weight:800;padding:3px 10px;border-radius:99px}
+/* reveal */
+.r{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.on .r{opacity:1;transform:none}
+.on .r:nth-child(2){transition-delay:.12s}.on .r:nth-child(3){transition-delay:.24s}.on .r:nth-child(4){transition-delay:.36s}.on .r:nth-child(5){transition-delay:.48s}.on .r:nth-child(6){transition-delay:.6s}
+.bar{height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .3s;background:currentColor;border-radius:3px}
+.on .bar{width:var(--w)}
+/* chrome */
+#prog{position:fixed;inset:10px 12px auto;display:flex;gap:4px;z-index:5}
+#prog i{flex:1;height:4px;border-radius:2px;background:#fff5;mix-blend-mode:difference}
+#prog i.d{background:#fff}
+nav{position:fixed;inset:auto 14px 16px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer}
+nav button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav button[disabled]{opacity:.25}
+#hint{position:fixed;left:0;right:0;bottom:30px;text-align:center;font-size:13px;font-weight:600;z-index:4;pointer-events:none;color:#fff;mix-blend-mode:difference}
+/* intro */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:8px}}
+#map{width:100%;max-height:52dvh;display:block}
+#map circle{opacity:0;transition:opacity .8s}
+.on #map circle{opacity:var(--o)}
+/* genre bar */
+.stack{display:flex;height:64px;border-radius:8px;overflow:hidden;margin:22px 0 14px;gap:2px}
+.stack i{flex:0 0 0;transition:flex-basis 1.1s cubic-bezier(.2,.8,.2,1) .3s}
+.on .stack i{flex-basis:var(--w)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}
+/* number one */
+.tote{width:min(46vw,230px);display:block}
+.on .tote{animation:wob 1.2s .3s}
+@keyframes wob{0%{transform:rotate(-14deg) scale(.6)}40%{transform:rotate(8deg) scale(1.08)}70%{transform:rotate(-4deg)}100%{transform:none}}
+/* top five */
+.t5{display:grid;grid-template-columns:auto 56px minmax(0,1fr) auto;gap:6px 14px;align-items:center;margin-top:18px}
+.t5 .n{font-family:Anton,sans-serif;font-size:34px}
+.t5 svg{width:56px;height:56px;border-radius:8px;background:var(--f)}
+.t5 b{font-size:clamp(16px,3.6vw,22px);line-height:1.2}
+.t5 em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.t5 .tr{grid-column:3/-1;height:6px}
+/* calendar */
+#cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-top:16px;max-width:620px}
+@media(min-width:900px){#cal{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}}
+.m{font-size:12px;font-weight:600}
+.m div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:3px}
+.m i{aspect-ratio:1;border-radius:2px;background:var(--c)}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105dvh)}}
+/* seasons */
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,240px),1fr));gap:18px 20px;margin-top:18px}
+.sp{display:flex;align-items:flex-end;gap:2px;height:clamp(48px,9dvh,84px);margin-top:6px}
+.sp i{flex:1;height:0;background:currentColor;opacity:.35;border-radius:2px 2px 0 0;transition:height .8s .3s}
+.sp i.pk{opacity:1;background:var(--s)}
+.on .sp i{height:var(--h)}
+.g h3,.col h3{margin:0;font-size:18px;font-weight:800}
+/* clock */
+#dial{width:min(100%,46dvh,420px);display:block;margin:auto}
+#dial line{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset .9s .3s}
+.on #dial line{stroke-dashoffset:0}
+.wk{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:14px}
+.wk div{flex:1;text-align:center;font-size:12px;font-weight:600;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.wk i{display:block;height:0;background:currentColor;border-radius:3px 3px 0 0;transition:height .8s .4s}
+.on .wk i{height:var(--h)}
+/* rows */
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:18px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:7px 0;font-size:15px;align-items:baseline}
+.rw b{font-family:Anton,sans-serif;font-weight:400;font-size:24px}
+.rw .tr{grid-column:1/-1;height:8px}
+.tr{background:#0002;border-radius:3px;overflow:hidden}
+.up{color:var(--lime)}.dn{color:var(--pink)}
+/* hoods */
+.hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.hd div{background:var(--f);color:var(--b);border-radius:12px;padding:9px 10px}
+.hd .x{font-size:clamp(28px,6vw,52px)}
+.hd b{display:block;font-size:clamp(13px,2.6vw,16px);line-height:1.2}
+.hd small{display:block;line-height:1.3}
+.on .hd div{animation:pop .5s backwards}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+/* weather */
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.wx div{border-top:4px solid currentColor;padding-top:10px}
+.wx .x{font-size:clamp(48px,9vw,84px)}
+.wx p{font-size:15px;margin:4px 0}
+/* summary */
+.card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;max-width:460px}
+.card h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:0 0 10px;line-height:1.05}
+.card dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:15px}
+.card dd{margin:0;font-weight:800;text-align:end}
+.btn{font:800 16px Inter,sans-serif;background:var(--f);color:var(--b);border:0;border-radius:99px;padding:13px 22px;min-height:44px;cursor:pointer;margin-top:14px}
+details{margin-top:14px;font-size:14px;max-width:60ch}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.r{opacity:1;transform:none}.snow{display:none}}
+</style></head><body>
+<div id="prog" aria-hidden="true"></div>
+<main id="deck" tabindex="0" aria-label="Buffalo 311 Wrapped, 14 cards">
+
+<section id="intro" style="--b:var(--navy);--f:var(--cream);--s:#1d4ed855;--s2:#e8342b44"><div class="c two">
+ <div><p class="k r">Buffalo 311 Wrapped</p><h1 class="r">Buffalo, here's your 2026 in <span style="color:var(--gold)">311</span>.</h1>
+ <p class="r">Every pothole, plow and garbage tote the city asked for this year. Lights on: each dot is a block that called.</p></div>
+ <svg id="map" role="img" aria-label="Dot map of 2026 311 requests across Buffalo"></svg>
+</div></section>
+
+<section id="total" style="--b:var(--gold);--f:var(--ink);--s:#ff5fa2;--s2:#1d4ed8"><div class="c">
+ <p class="k r">Requests made</p>
+ <div class="big r" data-n="total">0</div>
+ <h2 class="r">times you asked the city for something.</h2>
+ <p class="r"><span class="chip" id="yoy"></span> <span id="yoyT"></span></p>
+</div></section>
+
+<section id="departments" style="--b:var(--pink);--f:var(--ink);--s:#ffc72c;--s2:#0b1b52"><div class="c">
+ <p class="k r">Your top genre</p>
+ <div class="big r"><span data-n="deptPct">0</span>%</div>
+ <h2 class="r">Public Works, Parks & Streets. You're a streets-and-trash town.</h2>
+ <div class="r"><div class="stack" id="stack"></div><div class="lg" id="lg"></div></div>
+</div></section>
+
+<section id="number-one" style="--b:var(--blue);--f:#fff;--s:#c6f432;--s2:#ff5fa2"><div class="c two">
+ <div><p class="k r">Your #1 request</p><h2 class="r">The replacement garbage tote.</h2>
+ <div class="big r" data-n="top1">0</div>
+ <p class="r" id="toteP"></p></div>
+ <svg class="tote r" viewBox="0 0 200 240" aria-hidden="true"><path d="M30 60h140l-14 150H44z" fill="#c6f432"/><rect x="18" y="34" width="164" height="26" rx="8" fill="#fff"/><rect x="70" y="20" width="60" height="16" rx="6" fill="#fff"/><path d="M62 90v90M100 90v90M138 90v90" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/><circle cx="56" cy="218" r="18" fill="#0b1230"/><circle cx="144" cy="218" r="18" fill="#0b1230"/></svg>
+</div></section>
+
+<section id="top-five" style="--b:var(--ink);--f:var(--cream);--s:#e8342b;--s2:#1d4ed8"><div class="c">
+ <p class="k r">Your top requests</p><h2 class="r">The five you had on repeat.</h2>
+ <div class="t5 r" id="t5"></div>
+</div></section>
+
+<section id="busiest-day" style="--b:var(--ice);--f:var(--ink);--s:#fff;--s2:#1d4ed855"><div class="snow" id="snow"></div><div class="c">
+ <p class="k r">Your biggest day</p><h2 class="r">January 29. It snowed, and you had notes.</h2>
+ <p class="r" id="dayP"></p>
+ <div class="r"><div id="cal"></div><p class="note">Every day of 2026. Pale = quiet, navy = busy, red = 500 or more requests.</p></div>
+</div></section>
+
+<section id="seasons" style="--b:#0f5132;--f:var(--cream);--s:var(--lime);--s2:#ffc72c55"><div class="c">
+ <p class="k r">Your seasons</p><h2 class="r">Your taste changed with the weather.</h2>
+ <div class="g r" id="sea"></div>
+</div></section>
+
+<section id="clock" style="--b:var(--cream);--f:var(--ink);--s:#ffc72c;--s2:#ff5fa2"><div class="c two">
+ <div><p class="k r">Your listening clock</p><h2 class="r">9am Monday is rush hour.</h2>
+ <p class="r" id="clkP"></p>
+ <div class="wk r" id="wk"></div></div>
+ <svg id="dial" class="r" viewBox="-150 -138 300 276" role="img" aria-label="Requests by hour of day, peaking at 9am"></svg>
+</div></section>
+
+<section id="speed" style="--b:var(--red);--f:#fff;--s:#ffc72c;--s2:#0b1b52"><div class="c">
+ <p class="k r">How fast the city answered</p>
+ <h2 class="r">Half of everything closed in <span data-n="med" data-d="1">0</span> days.</h2>
+ <div class="col r"><div><h3>Speed runs</h3><div id="fast"></div></div><div><h3>Slow jams</h3><div id="slow"></div></div></div>
+ <p class="note r">Median time from request to closed, types with 500+ cases. Still-open cases aren't in the medians, so the slow jams are slower than shown.</p>
+</div></section>
+
+<section id="changes" style="--b:var(--navy);--f:var(--cream);--s:#c6f43233;--s2:#ff5fa233"><div class="c">
+ <p class="k r">Glow-ups and fall-offs</p><h2 class="r">Plows broke out. Salt fell off.</h2>
+ <div class="col r"><div id="ups"></div><div id="dns"></div></div>
+ <p class="note r" id="chgN"></p>
+</div></section>
+
+<section id="neighborhoods" style="--b:#6d28d9;--f:var(--cream);--s:#ff5fa2;--s2:#ffc72c"><div class="c">
+ <p class="k r">Neighborhood signatures</p><h2 class="r">Every neighborhood has a thing.</h2>
+ <p class="r">How many times more often each one files its signature request than the city as a whole.</p>
+ <div class="hd" id="hd"></div>
+ <p class="note" id="hdN"></p>
+</div></section>
+
+<section id="weather" style="--b:var(--lime);--f:var(--ink);--s:#1d4ed8;--s2:#fff"><div class="c">
+ <p class="k r">Weather wrapped</p><h2 class="r">Three storms wrote the year.</h2>
+ <div class="wx r" id="wx"></div>
+</div></section>
+
+<section id="personality" style="--b:var(--gold);--f:var(--ink);--s:#e8342b;--s2:#1d4ed8"><div class="c">
+ <p class="k r">Buffalo's 311 personality</p>
+ <h1 class="r">The Tote Collector</h1>
+ <p class="r" style="font-size:20px;font-weight:600">Practical. Seasonal. Gets everything filed before noon on a Monday, then takes the weekend off.</p>
+ <p class="r" id="perP"></p>
+ <p class="note r">A playful read of the numbers, not a statistic.</p>
+</div></section>
+
+<section id="summary" style="--b:var(--blue);--f:#fff;--s:#ffc72c;--s2:#ff5fa2"><div class="c">
+ <div class="card r"><h3>Buffalo 311 Wrapped 2026</h3><dl id="sum"></dl></div>
+ <div class="r"><button class="btn" id="copy">Copy the highlights</button> <span id="copied" role="status"></span></div>
+ <details class="r"><summary>Where the numbers come from, and the fine print</summary>
+  <p>City of Buffalo Open Data, <a href="https://data.buffalony.gov/d/3tj7-3tdz">311 Service Requests (May 2024 to present)</a>, pulled Dec 20, 2026.</p>
+  <ul id="fine"></ul></details>
+</div></section>
+</main>
+<div id="hint">Tap or swipe →</div>
+<nav><button id="prev" aria-label="Previous card">←</button><button id="next" aria-label="Next card">→</button></nav>
+<script>window.W=__DATA__</script>
+<script>
+{
+const D=window.W,$=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const lab={'Replacement Garbage Totes Request':'Replacement garbage tote','Garbage Missed Pick Up':'Missed garbage pickup','Housing or Building Violations(Exterior)':'Housing violation, exterior','General Parking Issue(s)':'Parking issue','Pothole Issue':'Pothole','Sweeper Request':'Street sweeper','Illegal Dumping Curb':'Illegal dumping at curb','Street Paving Request':'Street paving','Leaves / Lawn Debris':'Leaves and yard debris','Missed Pickup; 3 Piece Large Trash':'Missed large trash (3 piece)','Sign Maintenance':'Sign maintenance','Sign Issue':'Sign issue','Order Additional or Change Current Totes':'Order or change totes','Sewer Issue':'Sewer issue','Report Flooding':'Flooding report','Street Snow Plowing Request':'Snow plowing','Tree Planting Request':'Tree planting','City Parks Issue':'City parks issue','Signal Out or Flashing':'Traffic signal out','Street Salting Request':'Street salting','Trash Ordinance Violation':'Trash ordinance violation','Buffalo Water Testing Request':'Water testing','Homeless Concern (Quality of Life Issue)':'Homelessness concern','Weather Emergency Trash Pick Up - 9/3/2026 Event':'Sept 3 storm trash','Board Up request':'Board-ups','BMHA Issue':'Housing Authority issues','Signal Timing Issue in City of Buffalo':'Signal timing','Vacant Lot Cutting':'Vacant lot mowing','Excessive Noise':'Excessive noise','Illegal Dumping Street':'Illegal dumping in street'};
+const L=t=>lab[t]||t,pct=(a,b)=>Math.round((b/a-1)*100);
+const last=new Date(D.last+'T12:00:00'),lastS=mon[last.getMonth()]+' '+last.getDate();
+const days=Object.keys(D.daily).length,top=Object.entries(D.daily).sort((a,b)=>b[1]-a[1])[0];
+const N={total:D.total,deptPct:D.dept[0][1]/D.total*100,top1:D.top[0][1],med:D.median_h/24};
+const totes=D.top[0][1]+D.top[9][1]+1542;
+
+// intro map
+{const g=D.grid,mx=Math.max(...g.map(c=>c[1]))+1,my=Math.max(...g.map(c=>c[0]))+1,s=10,
+ srt=g.map(c=>c[2]).sort((a,b)=>a-b),cap=srt[Math.floor(g.length*.99)],hot=srt[Math.floor(g.length*.95)];
+$('map').setAttribute('viewBox',`0 0 ${mx*s} ${my*s}`);
+$('map').innerHTML=g.map(([y,x,c])=>{const v=Math.min(1,Math.log(1+c)/Math.log(1+cap));return `<circle cx="${x*s+5}" cy="${(my-1-y)*s+5}" r="${(1+v*3.4).toFixed(1)}" fill="${c>=hot?'#ff5fa2':'#ffc72c'}" style="--o:${(.3+v*.7).toFixed(2)};transition-delay:${(Math.random()*1.6).toFixed(2)}s"/>`}).join('');}
+
+$('yoy').textContent='+'+((D.total/D.prev_same-1)*100).toFixed(1)+'%';
+$('yoyT').textContent=`on the same stretch of 2025. That's about ${f(D.total/days)} a day, across ${D.types} kinds of request, Jan 1 to ${lastS}.`;
+
+// departments
+{const cs=['#0b1b52','#1d4ed8','#ffc72c','#e8342b','#c6f432','#f6f1e4','#7c3aed'],rest=D.total-D.dept.reduce((a,d)=>a+d[1],0),all=[...D.dept,['Everyone else',rest]];
+$('stack').innerHTML=all.map(([n,v],i)=>`<i style="--w:${v/D.total*100}%;background:${cs[i]}" title="${esc(n)}"></i>`).join('');
+$('lg').innerHTML=all.map(([n,v],i)=>`<span style="--c:${cs[i]}">${esc(n)} ${(v/D.total*100).toFixed(v/D.total<.1?1:0)}%</span>`).join('');}
+
+$('toteP').textContent=`That's about ${f(D.top[0][1]/(days/7))} a week. Count tote orders and recycling totes too and you get ${f(totes)}: more than potholes and missed garbage pickups combined.`;
+
+// top five
+{const ic=['<path d="M16 18h24l-3 26H19z" fill="#1d4ed8"/><rect x="13" y="12" width="30" height="6" rx="2" fill="#0b1230"/><circle cx="21" cy="46" r="3" fill="#0b1230"/><circle cx="35" cy="46" r="3" fill="#0b1230"/>',
+'<path d="M20 22c-8 6-9 24 8 24s16-18 8-24z" fill="#0b1230"/><path d="M22 22l6-8 6 8" fill="none" stroke="#e8342b" stroke-width="4" stroke-linecap="round"/>',
+'<path d="M10 28l18-16 18 16v18H10z" fill="#e8342b"/><rect x="24" y="32" width="8" height="14" fill="#f6f1e4"/><path d="M36 14v8" stroke="#0b1230" stroke-width="4"/>',
+'<rect x="14" y="8" width="28" height="28" rx="5" fill="#1d4ed8"/><path d="M23 30V14h7a5 5 0 010 10h-7" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 36v14" stroke="#0b1230" stroke-width="4"/>',
+'<ellipse cx="28" cy="32" rx="19" ry="10" fill="#0b1230"/><ellipse cx="28" cy="30" rx="12" ry="5" fill="#6b7280"/><path d="M8 16h8M22 14h10M38 16h10" stroke="#ffc72c" stroke-width="4" stroke-linecap="round"/>'],m=D.top[0][1];
+$('t5').innerHTML=D.top.slice(0,5).map(([t,n],i)=>`<span class="n">${i+1}</span><svg viewBox="0 0 56 56" aria-hidden="true">${ic[i]}</svg><b>${esc(L(t))}</b><em>${f(n)}</em><span class="tr"><span class="bar" style="display:block;--w:${n/m*100}%;color:var(--gold)"></span></span>`).join('');}
+
+// busiest day + calendar
+$('dayP').textContent=`${f(top[1])} requests in one day, ${f(D.storm.jan29plow)} of them asking for a plow. The whole storm week, Jan 26 to 29, brought ${f(D.storm.jan2629)}.`;
+{const col=v=>v==null?'#ffffff66':v>=500?'#e8342b':v>=330?'#0b1b52':v>=200?'#1d4ed8':v>=60?'#7aa5f5':'#e3eefc';
+$('cal').innerHTML=mon.map((m,i)=>{const n=new Date(2026,i+1,0).getDate(),off=new Date(2026,i,1).getDay();let h='<i style="visibility:hidden"></i>'.repeat(off);
+ for(let d=1;d<=n;d++){const v=D.daily[`2026-${String(i+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`];h+=`<i style="--c:${col(v)}" title="${m} ${d}: ${v==null?'no data':f(v)}"></i>`}
+ return `<div class="m">${m}<div>${h}</div></div>`}).join('');
+$('snow').innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*100}%;animation-duration:${5+Math.random()*7}s;animation-delay:-${Math.random()*10}s;transform:scale(${.5+Math.random()})"></i>`).join('');}
+
+// seasons
+{const tag={'Potholes':'Pothole season','Snow plowing':'Plow season','High grass':'Tall-grass season','Rodents':'Rat season','Noise':'Loud season','Leaves & yard debris':'Leaf season'};
+$('sea').innerHTML=D.season.map(([n,a])=>{const m=Math.max(...a),pk=a.indexOf(m);return `<div><h3>${tag[n]||esc(n)}</h3><small>Peaks in ${mon[pk]}: ${f(m)}</small><div class="sp">${a.map((v,i)=>`<i class="${i===pk?'pk':''}" style="--h:${Math.max(3,v/m*100)}%" title="${mon[i]}: ${f(v)}"></i>`).join('')}</div></div>`}).join('');}
+
+// clock
+{const m=Math.max(...D.hour),pk=D.hour.indexOf(m);let h='<circle r="44" fill="#0b1230"/><text y="-2" text-anchor="middle" fill="#ffc72c" font-family="Anton,Impact,sans-serif" font-size="30">9am</text><text y="16" text-anchor="middle" fill="#f6f1e4" font-size="10" font-family="Inter,sans-serif">'+f(m)+' requests</text>';
+D.hour.forEach((v,i)=>{const a=(i/24)*2*Math.PI-Math.PI/2,l=4+v/m*62,x=Math.cos(a),y=Math.sin(a);h+=`<line x1="${x*52}" y1="${y*52}" x2="${x*(52+l)}" y2="${y*(52+l)}" stroke="${i===pk?'#e8342b':'#1d4ed8'}" stroke-width="11" stroke-linecap="round" style="--l:${l+12}"><title>${i}:00, ${f(v)}</title></line>`});
+[['12am',0],['6am',6],['12pm',12],['6pm',18]].forEach(([t,i])=>{const a=(i/24)*2*Math.PI-Math.PI/2;h+=`<text x="${Math.cos(a)*124}" y="${Math.sin(a)*124+4}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="Inter,sans-serif">${t}</text>`});
+$("dial").innerHTML=h;
+const dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dm=Math.max(...D.dow),bh=D.hour.slice(8,16).reduce((a,b)=>a+b,0),we=D.dow[5]+D.dow[6];
+$('wk').innerHTML=D.dow.map((v,i)=>`<div style="color:${i>4?'var(--red)':'var(--blue)'}"><i style="--h:${v/dm*100}%"></i><span style="color:var(--ink)">${dn[i]}</span></div>`).join('');
+$('clkP').textContent=`${Math.round(bh/D.total*100)}% of requests came in between 8am and 4pm. Saturdays and Sundays together: just ${(we/D.total*100).toFixed(1)}%.`;
+N.we=we/D.total*100;N.pkH=m;}
+
+// speed
+{const hr=h=>h<48?`${h.toFixed(h<10?1:0)} hrs`:`${f(h/24)} days`,mx=Math.log(D.slow[0][2]);
+const row=([t,n,h,c],clr)=>`<div class="rw"><span>${esc(L(t))}${c!=null&&c<.8?` <small>(only ${Math.round(c*100)}% closed)</small>`:''}</span><b>${hr(h)}</b><span class="tr"><span class="bar" style="display:block;--w:${Math.log(h)/mx*100}%;color:${clr}"></span></span></div>`;
+$('fast').innerHTML=D.fast.slice(0,3).map(r=>row(r,'var(--lime)')).join('');$('slow').innerHTML=D.slow.slice(0,3).map(r=>row(r,'var(--gold)')).join('');}
+
+// changes
+{const row=([t,a,b])=>{const p=pct(a,b);return `<div class="rw"><span>${esc(L(t))}<br><small>${f(a)} → ${f(b)}</small></span><b class="${p>0?'up':'dn'}">${p>0?'▲ +':'▼ '}${p}%</b></div>`};
+const s=[...D.change].sort((x,y)=>pct(y[1],y[2])-pct(x[1],x[2]));
+$('ups').innerHTML='<h3>Glow-ups</h3>'+s.filter(c=>c[2]>c[1]).slice(0,4).map(row).join('');
+$('dns').innerHTML='<h3>Fall-offs</h3>'+s.filter(c=>c[2]<c[1]).reverse().slice(0,3).map(row).join('');
+$('chgN').textContent=`Same window both years: Jan 1 to ${lastS}. Some of the parks jump is reports filed to two placeholder parks addresses.`;}
+
+// neighborhoods
+{const nick={'Lovejoy':'The Paver','Central Park':'The Storm Chaser','Central':'The Red-Light Critic','Kenfield':'The Tenant Advocate','West Side':'The Park Ranger','Fillmore-Leroy':'The Dumping Watch','Genesee-Moselle':'The Lot Mower','Riverside':'The Noise Patrol','Broadway Fillmore':'The Boarder-Upper'};
+$('hd').innerHTML=D.sig.filter(s=>nick[s[0]]).sort((a,b)=>b[3]-a[3]).map(([nb,tot,t,x,n],i)=>`<div style="animation-delay:${.15+i*.08}s"><small>${esc(nb)}</small><b>${nick[nb]}</b><span class="x">${x}×</span><small>${esc(L(t))}</small></div>`).join('');
+$('hdN').textContent=`Most requests overall: ${D.district[0][0]} district (${f(D.district[0][1])}) and ${D.district[1][0]} (${f(D.district[1][1])}). Nicknames are ours; the multiples are real.`;}
+
+// weather
+$('wx').innerHTML=[['Jan 26–29',D.storm.jan2629,'requests in the blizzard week. Plow requests for the year: '+f(D.storm.plow26)+', up from '+f(D.storm.plow25)+'.'],['March 11',D.storm.mar11flood,'flooding reports in a single day, the most of the year.'],['September 3',D.storm.sep3,'storm-debris pickups, after the city opened a special category. Most came from North Park and Central Park.']].map(([d,n,t])=>`<div><b>${d}</b><div class="x">${f(n)}</div><p>${t}</p></div>`).join('');
+
+$('perP').textContent=`The evidence: ${f(totes)} tote requests, a different complaint for every season, a ${f(D.hour.indexOf(Math.max(...D.hour)))}am peak, and only ${N.we.toFixed(1)}% of requests on weekends.`;
+
+// summary
+const S=[['Requests',f(D.total)+' (+'+((D.total/D.prev_same-1)*100).toFixed(1)+'%)'],['#1 request','Garbage totes, '+f(D.top[0][1])],['Biggest day','Jan 29, '+f(top[1])],['Rush hour','9am Monday'],['Typical fix time',(D.median_h/24).toFixed(1)+' days'],['Breakout hit','Snow plowing, +'+pct(D.storm.plow25,D.storm.plow26)+'%'],['Personality','The Tote Collector']];
+$('sum').innerHTML=S.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+$('fine').innerHTML=[`Covers requests created Jan 1 to ${lastS}, 2026. Later days weren't in the data yet, so December looks light.`,`Year-over-year compares the same window in 2025 (${f(D.prev_same)} requests).`,`Includes ${f(D.dups)} requests the city flagged as duplicates.`,`The feed's timestamps are UTC; converted to Eastern time here.`,`Fix times use created and closed dates; ${Math.round(D.closed*100)}% of requests were closed. Open ones are left out of medians.`,`Missed large-trash pickups were split into 2-piece and 3-piece types in 2026. Combined they were flat (${f(D.largetrash[0])} → ${f(D.largetrash[1])}), so they aren't listed as a fall-off.`,`Neighborhood signatures leave out two placeholder parks addresses on Massachusetts Ave and need at least 40 requests.`].map(t=>`<li>${t}</li>`).join('');
+$('copy').onclick=()=>{const t='Buffalo 311 Wrapped 2026\n'+S.map(([a,b])=>a+': '+b).join('\n')+'\nSource: data.buffalony.gov (311 Service Requests)';
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy was blocked here')};
+
+// deck
+const deck=$('deck'),cards=[...deck.children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('prog').innerHTML=cards.map(()=>'<i></i>').join('');const segs=[...$('prog').children];let cur=-1;
+const count=el=>{const to=N[el.dataset.n],dp=+el.dataset.d||0,fmt=v=>dp?v.toFixed(dp):f(v);if(still){el.textContent=fmt(to);return}
+ const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1300),e=1-(1-p)**3;el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const show=i=>{if(i===cur)return;cur=i;segs.forEach((s,j)=>s.classList.toggle('d',j<=i));$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;$('hint').style.display=i?'none':'';
+ const c=cards[i];if(!c.classList.contains('on')){c.classList.add('on');c.querySelectorAll('[data-n]').forEach(count)}
+ if(location.hash.slice(1)!==c.id)history.replaceState(null,'','#'+c.id)};
+const go=(i,jump)=>{i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft,behavior:jump||still?'auto':'smooth'})};
+deck.addEventListener('scroll',()=>show(Math.round(deck.scrollLeft/deck.clientWidth)),{passive:true});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+deck.addEventListener('click',e=>{if(e.target.closest('a,button,summary,details'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
+const fromHash=()=>{const i=cards.findIndex(c=>c.id===location.hash.slice(1));if(i>=0&&i!==cur){go(i,true);show(i)}};
+addEventListener('hashchange',fromHash);addEventListener('resize',()=>go(cur,true));
+show(0);fromHash();
+}
+</script>
+</body></html>
