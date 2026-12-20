@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
   const b=await chromium.launch();
   const css=`#prog,nav,#hint,.btn,details,#copied{display:none!important}
    section{padding:34px 34px 54px!important}
-   section::after{content:"Buffalo 311 Wrapped 2026 · data.buffalony.gov";position:absolute;left:34px;bottom:18px;font:600 12px Inter,sans-serif;opacity:.75}
+   section::after{content:"Buffalo 311 Wrapped 2026 · data.buffalony.gov · github.com/jamiebono";position:absolute;left:34px;bottom:18px;font:600 12px Inter,sans-serif;}
    *{transition:none!important;animation-play-state:paused!important}.r{opacity:1!important;transform:none!important}`;
   const shoot=async(w,h,scale,ids,name)=>{
     const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:scale,reducedMotion:'reduce'});

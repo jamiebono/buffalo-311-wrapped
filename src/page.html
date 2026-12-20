@@ -12,7 +12,7 @@ html,body{height:100%}
 body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #deck::-webkit-scrollbar{display:none}
-section{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:52px 22px 92px;background:radial-gradient(circle at 100% 0,var(--s) 0 34vmin,transparent calc(34vmin + 1px)),radial-gradient(circle at 0 100%,var(--s2,var(--s)) 0 22vmin,transparent calc(22vmin + 1px)),var(--b);color:var(--f);display:flex;overflow-x:clip}
+section{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:52px 22px 92px;background:radial-gradient(circle at 100% 0,var(--s) 0 min(19vmin,74px),transparent calc(min(19vmin,74px) + 1px)),radial-gradient(circle at 0 100%,var(--s2,var(--s)) 0 min(22vmin,86px),transparent calc(min(22vmin,86px) + 1px)),var(--b);color:var(--f);display:flex;overflow-x:clip}
 .c{position:relative;z-index:1;width:100%;max-width:1000px;margin:auto}
 h1,h2,.big,.x{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0}
 h1{font-size:clamp(44px,9vw,84px)}
@@ -20,7 +20,7 @@ h2{font-size:clamp(32px,6vw,52px);max-width:18ch}
 .big{font-size:clamp(84px,21vw,220px);line-height:1;margin-bottom:.05em}
 .k{font-weight:800;font-size:15px;margin:0 0 12px}
 p{margin:12px 0;max-width:54ch;font-size:17px}
-small,.note{font-size:13px;opacity:.85}
+small,.note{font-size:13px}
 .chip{display:inline-block;background:var(--f);color:var(--b);font-weight:800;padding:3px 10px;border-radius:99px}
 /* reveal */
 .r{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
@@ -29,14 +29,14 @@ small,.note{font-size:13px;opacity:.85}
 .bar{height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .3s;background:currentColor;border-radius:3px}
 .on .bar{width:var(--w)}
 /* chrome */
-#prog{position:fixed;inset:10px 12px auto;display:flex;gap:4px;z-index:5}
-#prog i{flex:1;height:4px;border-radius:2px;background:#fff5;mix-blend-mode:difference}
+#prog{position:fixed;inset:8px 10px auto;display:flex;gap:4px;z-index:5;background:#0b1230;padding:5px 6px;border-radius:99px}
+#prog i{flex:1;height:4px;border-radius:2px;background:#ffffff4d}
 #prog i.d{background:#fff}
 nav{position:fixed;inset:auto 14px 16px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
 nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer}
 nav button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 nav button[disabled]{opacity:.25}
-#hint{position:fixed;left:0;right:0;bottom:30px;text-align:center;font-size:13px;font-weight:600;z-index:4;pointer-events:none;color:#fff;mix-blend-mode:difference}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;font-size:13px;font-weight:600;z-index:4;pointer-events:none;color:#fff;background:#0b1230;padding:5px 12px;border-radius:99px}
 /* intro */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:8px}}
@@ -116,7 +116,8 @@ nav button[disabled]{opacity:.25}
 .btn{font:800 16px Inter,sans-serif;background:var(--f);color:var(--b);border:0;border-radius:99px;padding:13px 22px;min-height:44px;cursor:pointer;margin-top:14px}
 details{margin-top:14px;font-size:14px;max-width:60ch}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
-details a{color:inherit}
+details a,.credit a{color:inherit;font-weight:800}
+.credit{font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.r{opacity:1;transform:none}.snow{display:none}}
 </style></head><body>
 <div id="prog" aria-hidden="true"></div>
@@ -207,6 +208,7 @@ details a{color:inherit}
 <section id="summary" style="--b:var(--blue);--f:#fff;--s:#ffc72c;--s2:#ff5fa2"><div class="c">
  <div class="card r"><h3>Buffalo 311 Wrapped 2026</h3><dl id="sum"></dl></div>
  <div class="r"><button class="btn" id="copy">Copy the highlights</button> <span id="copied" role="status"></span></div>
+ <p class="r credit">Made by <a href="https://github.com/jamiebono">@jamiebono</a> · <a href="https://github.com/jamiebono/buffalo-311-wrapped">source on GitHub</a></p>
  <details class="r"><summary>Where the numbers come from, and the fine print</summary>
   <p>City of Buffalo Open Data, <a href="https://data.buffalony.gov/d/3tj7-3tdz">311 Service Requests (May 2024 to present)</a>, pulled Dec 20, 2026.</p>
   <ul id="fine"></ul></details>
