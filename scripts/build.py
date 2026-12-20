@@ -46,5 +46,9 @@ o['storm']={'jan2629':int(d.c.dt.strftime('%Y-%m-%d').between('2026-01-26','2026
  'mar11flood':int(((d.c.dt.strftime('%Y-%m-%d')=='2026-03-11')&(d.type=='Report Flooding')).sum()),
  'sep3':int((d.type=='Weather Emergency Trash Pick Up - 9/3/2026 Event').sum()),
  'plow25':int(t25.get('Street Snow Plowing Request',0)),'plow26':int(t26.get('Street Snow Plowing Request',0))}
+t=d.c.dt.hour*60+d.c.dt.minute; wd=d.c.dt.dayofweek<5; biz=wd&(t>=510)&(t<990)
+ta=d[biz].type.value_counts(normalize=True); tb=d[~biz].type.value_counts(normalize=True); tn=d[~biz].type.value_counts()
+o['office']={'share':float(biz.mean()),'off_n':int((~biz).sum()),'half':[int(v) for v in (t[wd]//30).value_counts().reindex(range(48),fill_value=0)],
+ 'off_top':[[k,int(v)] for k,v in tn.head(3).items()],'noise_x':round(float(tb['Excessive Noise']/ta['Excessive Noise']),1),'noise_n':int(tn['Excessive Noise'])}
 json.dump(o,open('../data/wrapped.json','w'))
 print({k:v for k,v in o.items() if k not in('daily','grid','sig')}); print(o['sig']); print(len(o['grid']),max(c for *_,c in o['grid']))

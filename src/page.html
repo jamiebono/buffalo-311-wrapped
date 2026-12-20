@@ -84,6 +84,10 @@ nav button[disabled]{opacity:.25}
 .wk div{flex:1;text-align:center;font-size:12px;font-weight:600;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .wk i{display:block;height:0;background:currentColor;border-radius:3px 3px 0 0;transition:height .8s .4s}
 .on .wk i{height:var(--h)}
+.hh{display:flex;align-items:flex-end;gap:1px;height:min(22dvh,230px);margin-top:10px}
+@media(max-width:760px){#clock .wk{display:none}}
+.hh i{flex:1;height:0;transition:height .8s .3s;background:var(--hm)}.on .hh i{height:var(--h)}.hh i.o{background:var(--ho)}
+.hl{position:relative;height:38px;font-size:12px;font-weight:600}.hl span{position:absolute;top:4px;transform:translateX(-50%);text-align:center;line-height:1.25;white-space:nowrap}
 /* rows */
 .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:18px}
 .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:7px 0;font-size:15px;align-items:baseline}
@@ -161,11 +165,10 @@ details a{color:inherit}
  <div class="g r" id="sea"></div>
 </div></section>
 
-<section id="clock" style="--b:var(--cream);--f:var(--ink);--s:#ffc72c;--s2:#ff5fa2"><div class="c two">
- <div><p class="k r">Your listening clock</p><h2 class="r">9am Monday is rush hour.</h2>
- <p class="r" id="clkP"></p>
- <div class="wk r" id="wk"></div></div>
- <svg id="dial" class="r" viewBox="-150 -138 300 276" role="img" aria-label="Requests by hour of day, peaking at 9am"></svg>
+<section id="clock" style="--b:var(--cream);--f:var(--ink);--s:#ffc72c;--s2:#ff5fa2;--hm:#1d4ed855;--ho:var(--red);--hw:var(--blue)"><div class="c two">
+ <div><p class="k r">Your listening clock</p><h2 class="r">311 keeps office hours.</h2>
+ <p class="r" id="clkP"></p><p class="r" id="offP"></p></div>
+ <div class="r"><div class=""><div class="hh" id="hh" role="img" aria-label="Weekday requests by half hour: a sharp jump at 8:30am and a sharp drop at 4:30pm"></div><div class="hl"><span style="left:4%">12am</span><span style="left:35.4%">8:30am<br>line opens</span><span style="left:68.8%">4:30pm<br>line closes</span><span style="left:96%">11pm</span></div></div><div class="wk" id="wk"></div></div>
 </div></section>
 
 <section id="speed" style="--b:var(--red);--f:#fff;--s:#ffc72c;--s2:#0b1b52"><div class="c">
@@ -196,7 +199,7 @@ details a{color:inherit}
 <section id="personality" style="--b:var(--gold);--f:var(--ink);--s:#e8342b;--s2:#1d4ed8"><div class="c">
  <p class="k r">Buffalo's 311 personality</p>
  <h1 class="r">The Tote Collector</h1>
- <p class="r" style="font-size:20px;font-weight:600">Practical. Seasonal. Gets everything filed before noon on a Monday, then takes the weekend off.</p>
+ <p class="r" style="font-size:20px;font-weight:600">Practical. Seasonal. Calls during office hours and takes the weekend off.</p>
  <p class="r" id="perP"></p>
  <p class="note r">A playful read of the numbers, not a statistic.</p>
 </div></section>
@@ -261,14 +264,13 @@ $('snow').innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*1
 $('sea').innerHTML=D.season.map(([n,a])=>{const m=Math.max(...a),pk=a.indexOf(m);return `<div><h3>${tag[n]||esc(n)}</h3><small>Peaks in ${mon[pk]}: ${f(m)}</small><div class="sp">${a.map((v,i)=>`<i class="${i===pk?'pk':''}" style="--h:${Math.max(3,v/m*100)}%" title="${mon[i]}: ${f(v)}"></i>`).join('')}</div></div>`}).join('');}
 
 // clock
-{const m=Math.max(...D.hour),pk=D.hour.indexOf(m);let h='<circle r="44" fill="#0b1230"/><text y="-2" text-anchor="middle" fill="#ffc72c" font-family="Anton,Impact,sans-serif" font-size="30">9am</text><text y="16" text-anchor="middle" fill="#f6f1e4" font-size="10" font-family="Inter,sans-serif">'+f(m)+' requests</text>';
-D.hour.forEach((v,i)=>{const a=(i/24)*2*Math.PI-Math.PI/2,l=4+v/m*62,x=Math.cos(a),y=Math.sin(a);h+=`<line x1="${x*52}" y1="${y*52}" x2="${x*(52+l)}" y2="${y*(52+l)}" stroke="${i===pk?'#e8342b':'#1d4ed8'}" stroke-width="11" stroke-linecap="round" style="--l:${l+12}"><title>${i}:00, ${f(v)}</title></line>`});
-[['12am',0],['6am',6],['12pm',12],['6pm',18]].forEach(([t,i])=>{const a=(i/24)*2*Math.PI-Math.PI/2;h+=`<text x="${Math.cos(a)*124}" y="${Math.sin(a)*124+4}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="Inter,sans-serif">${t}</text>`});
-$("dial").innerHTML=h;
-const dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dm=Math.max(...D.dow),bh=D.hour.slice(8,16).reduce((a,b)=>a+b,0),we=D.dow[5]+D.dow[6];
-$('wk').innerHTML=D.dow.map((v,i)=>`<div style="color:${i>4?'var(--red)':'var(--blue)'}"><i style="--h:${v/dm*100}%"></i><span style="color:var(--ink)">${dn[i]}</span></div>`).join('');
-$('clkP').textContent=`${Math.round(bh/D.total*100)}% of requests came in between 8am and 4pm. Saturdays and Sundays together: just ${(we/D.total*100).toFixed(1)}%.`;
-N.we=we/D.total*100;N.pkH=m;}
+{const O=D.office,m=Math.max(...O.half),jump=Math.round(O.half[17]/O.half[16]);
+$('hh').innerHTML=O.half.map((v,i)=>`<i class="${i>=17&&i<33?'o':''}" style="--h:${Math.max(.6,v/m*100)}%" title="${Math.floor(i/2)}:${i%2?'30':'00'}, ${f(v)}"></i>`).join('');
+const dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dm=Math.max(...D.dow);
+$('wk').innerHTML=D.dow.map((v,i)=>`<div style="color:${i>4?'var(--ho)':'var(--hw)'}"><i style="--h:${v/dm*100}%"></i><span style="color:var(--f)">${dn[i]}</span></div>`).join('');
+$('clkP').textContent=`${Math.round(O.share*100)}% of requests were logged on weekdays between 8:30am and 4:30pm. That's when the line is answered, not when problems happen: volume jumps about ${jump}-fold at 8:30 on the dot.`;
+$('offP').textContent=`After hours the playlist changes: of ${f(O.off_n)} night and weekend requests, parking leads, and noise complaints are ${Math.round(O.noise_x)} times more common.`;}
+const we=(D.dow[5]+D.dow[6])/D.total*100;
 
 // speed
 {const hr=h=>h<48?`${h.toFixed(h<10?1:0)} hrs`:`${f(h/24)} days`,mx=Math.log(D.slow[0][2]);
@@ -290,12 +292,12 @@ $('hdN').textContent=`Most requests overall: ${D.district[0][0]} district (${f(D
 // weather
 $('wx').innerHTML=[['Jan 26–29',D.storm.jan2629,'requests in the blizzard week. Plow requests for the year: '+f(D.storm.plow26)+', up from '+f(D.storm.plow25)+'.'],['March 11',D.storm.mar11flood,'flooding reports in a single day, the most of the year.'],['September 3',D.storm.sep3,'storm-debris pickups, after the city opened a special category. Most came from North Park and Central Park.']].map(([d,n,t])=>`<div><b>${d}</b><div class="x">${f(n)}</div><p>${t}</p></div>`).join('');
 
-$('perP').textContent=`The evidence: ${f(totes)} tote requests, a different complaint for every season, a ${f(D.hour.indexOf(Math.max(...D.hour)))}am peak, and only ${N.we.toFixed(1)}% of requests on weekends.`;
+$('perP').textContent=`The evidence: ${f(totes)} tote requests, a different complaint for every season, ${Math.round(D.office.share*100)}% filed during weekday office hours, and only ${we.toFixed(1)}% on weekends.`;
 
 // summary
-const S=[['Requests',f(D.total)+' (+'+((D.total/D.prev_same-1)*100).toFixed(1)+'%)'],['#1 request','Garbage totes, '+f(D.top[0][1])],['Biggest day','Jan 29, '+f(top[1])],['Rush hour','9am Monday'],['Typical fix time',(D.median_h/24).toFixed(1)+' days'],['Breakout hit','Snow plowing, +'+pct(D.storm.plow25,D.storm.plow26)+'%'],['Personality','The Tote Collector']];
+const S=[['Requests',f(D.total)+' (+'+((D.total/D.prev_same-1)*100).toFixed(1)+'%)'],['#1 request','Garbage totes, '+f(D.top[0][1])],['Biggest day','Jan 29, '+f(top[1])],['Filed in office hours',Math.round(D.office.share*100)+'%'],['Typical fix time',(D.median_h/24).toFixed(1)+' days'],['Breakout hit','Snow plowing, +'+pct(D.storm.plow25,D.storm.plow26)+'%'],['Personality','The Tote Collector']];
 $('sum').innerHTML=S.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
-$('fine').innerHTML=[`Covers requests created Jan 1 to ${lastS}, 2026. Later days weren't in the data yet, so December looks light.`,`Year-over-year compares the same window in 2025 (${f(D.prev_same)} requests).`,`Includes ${f(D.dups)} requests the city flagged as duplicates.`,`The feed's timestamps are UTC; converted to Eastern time here.`,`Fix times use created and closed dates; ${Math.round(D.closed*100)}% of requests were closed. Open ones are left out of medians.`,`Missed large-trash pickups were split into 2-piece and 3-piece types in 2026. Combined they were flat (${f(D.largetrash[0])} → ${f(D.largetrash[1])}), so they aren't listed as a fall-off.`,`Neighborhood signatures leave out two placeholder parks addresses on Massachusetts Ave and need at least 40 requests.`].map(t=>`<li>${t}</li>`).join('');
+$('fine').innerHTML=[`Covers requests created Jan 1 to ${lastS}, 2026. Later days weren't in the data yet, so December looks light.`,`Year-over-year compares the same window in 2025 (${f(D.prev_same)} requests).`,`Includes ${f(D.dups)} requests the city flagged as duplicates.`,`The feed's timestamps are UTC; converted to Eastern time here.`,`Time-of-day figures show when requests were logged. The sharp 8:30am and 4:30pm edges on weekdays look like a staffed phone line; the data has no field for how a request came in.`,`Fix times use created and closed dates; ${Math.round(D.closed*100)}% of requests were closed. Open ones are left out of medians.`,`Missed large-trash pickups were split into 2-piece and 3-piece types in 2026. Combined they were flat (${f(D.largetrash[0])} → ${f(D.largetrash[1])}), so they aren't listed as a fall-off.`,`Neighborhood signatures leave out two placeholder parks addresses on Massachusetts Ave and need at least 40 requests.`].map(t=>`<li>${t}</li>`).join('');
 $('copy').onclick=()=>{const t='Buffalo 311 Wrapped 2026\n'+S.map(([a,b])=>a+': '+b).join('\n')+'\nSource: data.buffalony.gov (311 Service Requests)';
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy was blocked here')};
 
@@ -314,7 +316,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDe
 deck.addEventListener('click',e=>{if(e.target.closest('a,button,summary,details'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
 const fromHash=()=>{const i=cards.findIndex(c=>c.id===location.hash.slice(1));if(i>=0&&i!==cur){go(i,true);show(i)}};
 addEventListener('hashchange',fromHash);addEventListener('resize',()=>go(cur,true));
-show(0);fromHash();
+fromHash();if(cur<0)show(0);
 }
 </script>
 </body></html>
