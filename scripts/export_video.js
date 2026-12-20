@@ -20,9 +20,13 @@ const LONG={'top-five':5,'top-songs':5,'busiest-day':4.5,'biggest-day':4.5,seaso
   const ids=(await p.$$eval('section',s=>s.map(x=>x.id))).filter(i=>!skip.includes(i));
   await p.evaluate(skip=>{skip.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});document.querySelectorAll('#prog i').forEach((e,i,all)=>{if(i>=all.length-skip.length)e.style.display='none'})},skip);
   // scale each card's content to fill the frame: the largest zoom that doesn't overflow
-  await p.evaluate(ids=>{for(const id of ids){const s=document.getElementById(id),c=s.firstElementChild;let best=.55;
-    for(let z=.55;z<=1.7;z+=.05){c.style.zoom=z;if(s.scrollHeight<=s.clientHeight+1&&c.scrollWidth<=c.clientWidth+1)best=z;else if(z>1)break}
-    c.style.zoom=best}},ids);
+  await p.evaluate(ids=>{const m=document.createElement('style');m.textContent='.r,.era,.era>*,.chip,.btn{transform:none!important;transition:none!important;animation:none!important}';document.head.append(m);
+    const ph={total:'88,888',deptPct:'88',top1:'8,888',med:'8.8'},ns=[...document.querySelectorAll('[data-n]')];ns.forEach(e=>e.textContent=ph[e.dataset.n]||'8,888');
+    for(const id of ids){const s=document.getElementById(id),c=s.firstElementChild;let best=.55;
+      for(let z=.55;z<=1.9;z+=.05){c.style.zoom=z;const wide=[...c.querySelectorAll('h1,h2,.big,p,dd')].some(e=>e.scrollWidth>e.clientWidth+2);
+        if(s.scrollHeight<=s.clientHeight+1&&!wide)best=z}
+      c.style.zoom=best}
+    ns.forEach(e=>e.textContent='0');m.remove()},ids);
   await p.evaluate(()=>{window.__t=new WeakMap()});
   let n=0;
   const frame=async()=>{
