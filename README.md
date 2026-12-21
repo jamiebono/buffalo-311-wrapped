@@ -25,6 +25,7 @@ With GitHub Pages on (Settings → Pages → Deploy from a branch → `main`, `/
 | `scripts/build_pages.py` | Inlines the JSON into the page sources |
 | `scripts/export_social.js` | Renders each card as a 1080×1350 PNG, plus a link-preview image |
 | `scripts/export_video.js` | Renders a version as a 1080×1920, 30 fps MP4 |
+| `scripts/export_pdf.py` | Bundles the card images into one PDF per version, for LinkedIn document carousels (`social/pdf/`) |
 | `social/` | Card images for the original; `social/royal/` for the neighborhood edition; `social/video/` for the two videos |
 | `scripts/an.py`, `scripts/an2.py` | Exploratory analysis (printouts only) |
 
@@ -47,6 +48,7 @@ cd scripts && python3 build.py && python3 build_hoods.py && python3 build_pages.
 # re-render social images and videos (needs Node, Playwright and ffmpeg)
 node scripts/export_social.js
 node scripts/export_social.js v2/index.html social/royal your-neighborhood,your-top,your-stats,your-card
+(cd scripts && python3 export_pdf.py)
 node scripts/export_video.js index.html social/video/buffalo-311-wrapped-classic.mp4
 node scripts/export_video.js v2/index.html social/video/buffalo-311-wrapped-royal.mp4 your-neighborhood,your-top,your-stats,your-card
 ```
