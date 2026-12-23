@@ -103,6 +103,7 @@ select{font:800 18px Inter,sans-serif;width:100%;max-width:420px;min-height:52px
 .card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin:0;font-size:15px}
 .card dd{margin:0;font-weight:800;text-align:end}
 .btn{font:800 16px Inter,sans-serif;background:var(--f);color:var(--b);border:0;padding:13px 22px;min-height:44px;cursor:pointer;margin-top:14px;transform:skewX(-8deg)}
+.edition-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:11px 18px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none}
 .code{display:flex;gap:8px;margin:14px 0}
 .code div{background:var(--f);color:var(--b);padding:8px 10px;flex:1;max-width:150px}
 .code .x{font-size:clamp(44px,10vw,84px)}
@@ -220,6 +221,7 @@ details a,.credit a{color:inherit;font-weight:800}
 <section id="summary" class="R" style="--p:70%"><div class="c">
  <div class="card r"><h3>Buffalo 311 Wrapped 2026</h3><dl id="sum"></dl></div>
  <div class="r"><button class="btn" id="copy">Copy the highlights</button> <span id="copied" role="status"></span></div>
+ <div class="r"><a class="edition-link" href="../#intro">Explore the classic edition →</a></div>
  <p class="r credit">Made by <a href="https://github.com/jamiebono">@jamiebono</a> · <a href="https://github.com/jamiebono/buffalo-311-wrapped">source on GitHub</a></p>
  <details class="r"><summary>Where the numbers come from, and the fine print</summary>
   <p>City of Buffalo Open Data, <a href="https://data.buffalony.gov/d/3tj7-3tdz">311 Service Requests (May 2024 to present)</a>, pulled Dec 20, 2026. Not affiliated with the City of Buffalo or any streaming service or sports team.</p>

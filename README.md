@@ -2,12 +2,14 @@
 
 A year-in-review of the City of Buffalo's 2026 311 service requests, told as 14 tap-through story cards in the style of a music-streaming "wrapped" recap.
 
-Open `index.html` in a browser. It is one self-contained file: the data is inlined and the only outside request is Google Fonts.
+Open `index.html` in a browser to choose an edition. Each page is self-contained: the data is inlined and the only outside request is Google Fonts.
 
 ## Two versions
 
 - **Original** (`index.html`): 14 cards in a bright multi-color style.
 - **Neighborhood edition** (`v2/index.html`): red, white and royal blue, full music framing (top artist, eras, sound towns), plus a pick-your-neighborhood section covering 35 neighborhoods.
+
+The opening card highlights the neighborhood edition and links to both stories. Each story's final card links to the other edition.
 
 With GitHub Pages on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`), they are served at
 `https://jamiebono.github.io/buffalo-311-wrapped/` and `https://jamiebono.github.io/buffalo-311-wrapped/v2/`.

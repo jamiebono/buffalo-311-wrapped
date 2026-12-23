@@ -5,12 +5,12 @@
 <meta name="claude:search" content="A year-in-review of Buffalo, New York's 2026 311 service requests, told as tap-through story cards in the style of a music-streaming wrapped recap. Swipe or tap through bold full-screen color cards: the total, the number one request, the busiest day, seasons, a 24-hour clock, response speed, neighborhood signatures, storms and a playful city personality. All numbers come from the city's open data portal.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buffalo 311 Wrapped 2026">
-<meta property="og:description" content="Buffalo made 84,718 requests to 311 this year. Tap through the city's year in review: the top request, the biggest day, and every neighborhood's signature.">
+<meta property="og:description" content="Explore Buffalo's 311 year in review, or pick your neighborhood for its own Wrapped.">
 <meta property="og:url" content="https://jamiebono.github.io/buffalo-311-wrapped/">
 <meta property="og:image" content="https://jamiebono.github.io/buffalo-311-wrapped/social/link-preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Buffalo made 84,718 requests to 311 this year. Tap through the city's year in review: the top request, the biggest day, and every neighborhood's signature.">
+<meta name="description" content="Explore Buffalo's 311 year in review, or pick your neighborhood for its own Wrapped.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +51,11 @@ nav button[disabled]{opacity:.25}
 #map{width:100%;max-height:52dvh;display:block}
 #map circle{opacity:0;transition:opacity .8s}
 .on #map circle{opacity:var(--o)}
+.editions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.editions a,.edition-link{display:inline-flex;align-items:center;min-height:44px;padding:11px 18px;border-radius:99px;font-weight:800;text-decoration:none}
+.editions .featured{background:var(--gold);color:var(--ink)}
+.editions .classic{border:2px solid currentColor;color:inherit}
+.edition-link{background:var(--gold);color:var(--ink);margin-top:14px}
 /* genre bar */
 .stack{display:flex;height:64px;border-radius:8px;overflow:hidden;margin:22px 0 14px;gap:2px}
 .stack i{flex:0 0 0;transition:flex-basis 1.1s cubic-bezier(.2,.8,.2,1) .3s}
@@ -133,7 +138,8 @@ details a,.credit a{color:inherit;font-weight:800}
 
 <section id="intro" style="--b:var(--navy);--f:var(--cream);--s:#1d4ed855;--s2:#e8342b44"><div class="c two">
  <div><p class="k r">Buffalo 311 Wrapped</p><h1 class="r">Buffalo, here's your 2026 in <span style="color:var(--gold)">311</span>.</h1>
- <p class="r">Every pothole, plow and garbage tote the city asked for this year. Lights on: each dot is a block that called.</p></div>
+ <p class="r">Every pothole, plow and garbage tote the city asked for this year. Choose your Wrapped:</p>
+ <div class="editions r"><a class="featured" href="v2/">Explore the neighborhood edition →</a><a class="classic" href="#total">Explore the classic edition →</a></div></div>
  <svg id="map" role="img" aria-label="Dot map of 2026 311 requests across Buffalo"></svg>
 </div></section>
 
@@ -216,6 +222,7 @@ details a,.credit a{color:inherit;font-weight:800}
 <section id="summary" style="--b:var(--blue);--f:#fff;--s:#ffc72c;--s2:#ff5fa2"><div class="c">
  <div class="card r"><h3>Buffalo 311 Wrapped 2026</h3><dl id="sum"></dl></div>
  <div class="r"><button class="btn" id="copy">Copy the highlights</button> <span id="copied" role="status"></span></div>
+ <div class="r"><a class="edition-link" href="v2/">Explore your neighborhood's Wrapped →</a></div>
  <p class="r credit">Made by <a href="https://github.com/jamiebono">@jamiebono</a> · <a href="https://github.com/jamiebono/buffalo-311-wrapped">source on GitHub</a></p>
  <details class="r"><summary>Where the numbers come from, and the fine print</summary>
   <p>City of Buffalo Open Data, <a href="https://data.buffalony.gov/d/3tj7-3tdz">311 Service Requests (May 2024 to present)</a>, pulled Dec 20, 2026.</p>
