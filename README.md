@@ -2,7 +2,17 @@
 
 A year-in-review of the City of Buffalo's 2026 311 service requests, told as 14 tap-through story cards in the style of a music-streaming "wrapped" recap.
 
-Open `index.html` in a browser to choose an edition. Each page is self-contained: the data is inlined and the only outside request is Google Fonts.
+## View it online
+
+The stories are live on GitHub Pages:
+
+- **[Choose an edition](https://jamiebono.github.io/buffalo-311-wrapped/)**: the landing page, which features the neighborhood edition
+- **[Neighborhood edition](https://jamiebono.github.io/buffalo-311-wrapped/v2/)**: `/v2/`
+- **[Classic edition](https://jamiebono.github.io/buffalo-311-wrapped/classic/)**: `/classic/`
+
+Sharing the landing page link shows a preview image (`social/link-preview.png`) in Slack, LinkedIn and other apps that read Open Graph tags.
+
+To view it locally, open `index.html` in a browser. Each page is self-contained: the data is inlined and the only outside request is Google Fonts.
 
 ## Two versions
 
@@ -11,8 +21,7 @@ Open `index.html` in a browser to choose an edition. Each page is self-contained
 
 The landing page highlights the neighborhood edition and links to both stories. Each story's final card links to the other edition. Old links to classic cards redirect to the corresponding card, except `#intro`, which opens the chooser.
 
-With GitHub Pages on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`), they are served at
-`https://jamiebono.github.io/buffalo-311-wrapped/` (chooser), `https://jamiebono.github.io/buffalo-311-wrapped/classic/` and `https://jamiebono.github.io/buffalo-311-wrapped/v2/`.
+Pages deploys from the root of `main` (Settings → Pages → Deploy from a branch), so a push to `main` updates the live site within a minute or two. The `.nojekyll` file tells Pages to serve the files as they are, without running Jekyll.
 
 ## What's here
 
