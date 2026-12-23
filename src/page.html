@@ -20,7 +20,7 @@ html,body{height:100%}
 body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #deck::-webkit-scrollbar{display:none}
-section{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:52px 22px 92px;background:radial-gradient(circle at 100% 0,var(--s) 0 min(19vmin,74px),transparent calc(min(19vmin,74px) + 1px)),radial-gradient(circle at 0 100%,var(--s2,var(--s)) 0 min(22vmin,86px),transparent calc(min(22vmin,86px) + 1px)),var(--b);color:var(--f);display:flex;overflow-x:clip}
+section{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:84px 22px 92px;background:radial-gradient(circle at 100% 0,var(--s) 0 min(19vmin,74px),transparent calc(min(19vmin,74px) + 1px)),radial-gradient(circle at 0 100%,var(--s2,var(--s)) 0 min(22vmin,86px),transparent calc(min(22vmin,86px) + 1px)),var(--b);color:var(--f);display:flex;overflow-x:clip}
 .c{position:relative;z-index:1;width:100%;max-width:1000px;margin:auto}
 h1,h2,.big,.x{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0}
 h1{font-size:clamp(44px,9vw,84px)}
@@ -40,6 +40,15 @@ small,.note{font-size:13px}
 #prog{position:fixed;inset:8px 10px auto;display:flex;gap:4px;z-index:5;background:#0b1230;padding:5px 6px;border-radius:99px}
 #prog i{flex:1;height:4px;border-radius:2px;background:#ffffff4d}
 #prog i.d{background:#fff}
+#crumbs{position:fixed;inset:30px 10px auto;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5;pointer-events:auto;background:#0b1230;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:#fff}
+#crumbs ol{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none;min-width:0;white-space:nowrap}
+#crumbs li{display:flex;align-items:center}#crumbs li+li::before{content:"›";opacity:.6;margin:0 6px}
+#crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;display:block;opacity:.85}
+#crumbs a{color:#fff;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+#crumbs a:hover{text-decoration:underline}
+#crumbs .jump{display:flex;gap:12px;align-items:center;white-space:nowrap}
+#crumbs .cnt{opacity:.75;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#crumbs li:last-child,#crumbs .w{display:none}}
 nav{position:fixed;inset:auto 14px 16px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
 nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer}
 nav button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -130,6 +139,8 @@ details a,.credit a{color:inherit;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.r{opacity:1;transform:none}.snow{display:none}}
 </style></head><body>
 <div id="prog" aria-hidden="true"></div>
+<nav id="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="#intro">Classic<span class="w">&nbsp;edition</span></a></li><li aria-current="location" id="crumbNow"></li></ol>
+ <div class="jump"><a href="../v2/">Neighborhood edition</a><span class="cnt" id="crumbCnt"></span></div></nav>
 <main id="deck" tabindex="0" aria-label="Buffalo 311 Wrapped, 14 cards">
 
 <section id="intro" style="--b:var(--navy);--f:var(--cream);--s:#1d4ed855;--s2:#e8342b44"><div class="c two">
@@ -318,13 +329,14 @@ const deck=$('deck'),cards=[...deck.children],still=matchMedia('(prefers-reduced
 $('prog').innerHTML=cards.map(()=>'<i></i>').join('');const segs=[...$('prog').children];let cur=-1;
 const count=el=>{const to=N[el.dataset.n],dp=+el.dataset.d||0,fmt=v=>dp?v.toFixed(dp):f(v);if(still){el.textContent=fmt(to);return}
  const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1300),e=1-(1-p)**3;el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const show=i=>{if(i===cur)return;cur=i;segs.forEach((s,j)=>s.classList.toggle('d',j<=i));$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;$('hint').style.display=i?'none':'';
+const crumb={intro:'Intro',total:'Total requests',departments:'Departments','number-one':'Number one','top-five':'Top five','busiest-day':'Busiest day',seasons:'Seasons',clock:'The clock',speed:'Speed',changes:'Changes',neighborhoods:'Neighborhoods',weather:'Weather',personality:'Personality',summary:'Summary'};
+const show=i=>{if(i===cur)return;cur=i;$('crumbNow').textContent=crumb[cards[i].id]||'';$('crumbCnt').textContent=`${i+1} / ${cards.length}`;segs.forEach((s,j)=>s.classList.toggle('d',j<=i));$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;$('hint').style.display=i?'none':'';
  const c=cards[i];if(!c.classList.contains('on')){c.classList.add('on');c.querySelectorAll('[data-n]').forEach(count)}
  if(location.hash.slice(1)!==c.id)history.replaceState(null,'','#'+c.id)};
 const go=(i,jump)=>{i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft,behavior:jump||still?'auto':'smooth'})};
 deck.addEventListener('scroll',()=>show(Math.round(deck.scrollLeft/deck.clientWidth)),{passive:true});
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+addEventListener('keydown',e=>{if(e.key===' '&&e.target.closest('a,button,summary'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 deck.addEventListener('click',e=>{if(e.target.closest('a,button,summary,details'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
 const fromHash=()=>{const i=cards.findIndex(c=>c.id===location.hash.slice(1));if(i>=0&&i!==cur){go(i,true);show(i)}};
 addEventListener('hashchange',fromHash);addEventListener('resize',()=>go(cur,true));

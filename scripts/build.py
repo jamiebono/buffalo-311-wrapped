@@ -9,6 +9,11 @@ o={}
 o['total']=len(d); o['last']=str(end.date()); o['types']=int(d.type.nunique())
 o['prev_same']=int((p.c<=cut).sum()); o['prev_total']=len(p); o['dups']=int((d.duplicate_request=='true').sum())
 o['daily']=d.c.dt.strftime('%Y-%m-%d').value_counts().sort_index().to_dict()
+# per day: top three request types and the busiest neighborhood, for the interactive calendar
+dd=d.assign(day=d.c.dt.strftime('%Y-%m-%d'))
+dn=dd[dd.planningneighborhood!='UNKNOWN']
+o['daytop']={k:[[t,int(v)] for t,v in g.value_counts().head(3).items()] for k,g in dd.groupby('day').type}
+o['dayhood']={k:[g.value_counts().index[0],int(g.value_counts().iloc[0])] for k,g in dn.groupby('day').planningneighborhood}
 o['top']=[[k,int(v)] for k,v in d.type.value_counts().head(10).items()]
 o['dept']=[[k,int(v)] for k,v in d.department.value_counts().head(6).items()]
 ser={'Pothole Issue':'Potholes','Street Snow Plowing Request':'Snow plowing','High Grass/Weeds':'High grass','Rodent Control Issue':'Rodents','Excessive Noise':'Noise','Leaves / Lawn Debris':'Leaves & yard debris'}

@@ -17,9 +17,9 @@ To view it locally, open `index.html` in a browser. Each page is self-contained:
 ## Two versions
 
 - **Original** (`classic/index.html`): 14 cards in a bright multi-color style.
-- **Neighborhood edition** (`v2/index.html`): red, white and royal blue, full music framing (top artist, eras, sound towns), plus a pick-your-neighborhood section covering 35 neighborhoods.
+- **Neighborhood edition** (`v2/index.html`): red, white and royal blue, full music framing (top artist, eras, sound towns), plus a pick-your-neighborhood section covering 35 neighborhoods. Tap any day on its calendar to see that day's top requests and busiest neighborhood. Each neighborhood gets a "vs the rest of Buffalo" card: what it asks for more and less often than everywhere else, and whether its faster or slower fixes come from the kinds of request it files or from how fast the same kinds get closed there.
 
-The landing page highlights the neighborhood edition and links to both stories. Each story's final card links to the other edition. Old links to classic cards redirect to the corresponding card, except `#intro`, which opens the chooser.
+The landing page highlights the neighborhood edition and links to both stories. A breadcrumb bar on every card links back to the landing page and to the first card of the edition, and shows which card you're on. Each story's final card links to the other edition. Old links to classic cards redirect to the corresponding card, except `#intro`, which opens the chooser.
 
 Pages deploys from the root of `main` (Settings → Pages → Deploy from a branch), so a push to `main` updates the live site within a minute or two. The `.nojekyll` file tells Pages to serve the files as they are, without running Jekyll.
 
@@ -59,10 +59,10 @@ cd scripts && python3 build.py && python3 build_hoods.py && python3 build_pages.
 
 # re-render social images and videos (needs Node, Playwright and ffmpeg)
 node scripts/export_social.js
-node scripts/export_social.js v2/index.html social/royal your-neighborhood,your-top,your-stats,your-card
+node scripts/export_social.js v2/index.html social/royal your-neighborhood,your-top,your-stats,your-diff,your-card
 (cd scripts && python3 export_pdf.py)
 node scripts/export_video.js classic/index.html social/video/buffalo-311-wrapped-classic.mp4
-node scripts/export_video.js v2/index.html social/video/buffalo-311-wrapped-royal.mp4 your-neighborhood,your-top,your-stats,your-card
+node scripts/export_video.js v2/index.html social/video/buffalo-311-wrapped-royal.mp4 your-neighborhood,your-top,your-stats,your-diff,your-card
 ```
 
 ## Things to know about the data

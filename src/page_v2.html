@@ -20,7 +20,7 @@ html,body{height:100%}
 body{margin:0;background:var(--navy);color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #deck::-webkit-scrollbar{display:none}
-section{flex:0 0 100%;height:100dvh;overflow-y:auto;overflow-x:clip;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:52px 22px 92px;color:var(--f);display:flex;
+section{flex:0 0 100%;height:100dvh;overflow-y:auto;overflow-x:clip;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:84px 22px 92px;color:var(--f);display:flex;
  background:linear-gradient(315deg,var(--w1) 0 70px,var(--w2) 70px 84px,transparent 84px),linear-gradient(var(--a,112deg),transparent 0 calc(var(--p,66%) - 5%),var(--s2) calc(var(--p,66%) - 5%) calc(var(--p,66%) - 3%),transparent calc(var(--p,66%) - 3%) var(--p,66%),var(--s) var(--p,66%) calc(var(--p,66%) + 16%),transparent calc(var(--p,66%) + 16%)),var(--b)}
 .R{--b:var(--royal);--f:#fff;--s:#002a78;--s2:#0b3f9e;--w1:var(--red);--w2:#fff}
 .D{--b:var(--red);--f:#fff;--s:#ad0a2a;--s2:#b50b2c;--w1:var(--royal);--w2:#fff}
@@ -70,7 +70,28 @@ nav button[disabled]{opacity:.25}
 @media(min-width:900px){#cal{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}}
 .m{font-size:12px;font-weight:600}
 .m div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:3px}
-.m i{aspect-ratio:1;background:var(--c)}
+.m i,.m button{aspect-ratio:1;background:var(--c);border:0;padding:0;display:block;width:100%}
+.m button{cursor:pointer}.m button:hover{outline:2px solid var(--red);outline-offset:0}
+.m button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px;box-shadow:inset 0 0 0 2px #fff;position:relative;z-index:1}
+.calw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px 26px;align-items:start}
+@media(max-width:900px){.calw{grid-template-columns:minmax(0,1fr)}}
+.dayd{background:var(--navy);color:#fff;padding:14px 16px;margin-top:14px;border-left:8px solid var(--red)}
+.dayd .x{font-size:28px;display:block}
+.dayd ol{margin:8px 0;padding-left:20px;font-size:14px}
+.dayd .dn{display:flex;gap:8px;margin-top:8px}
+.dayd .dn button{font:800 13px Inter,sans-serif;background:#fff;color:var(--ink);border:0;min-height:40px;padding:0 12px;cursor:pointer}
+.dayd .dn button[disabled]{opacity:.35;cursor:default}
+#crumbs{position:fixed;inset:30px 10px auto;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5;pointer-events:auto;background:#041a4d;padding:4px 10px;font-size:13px;font-weight:600;color:#fff}
+#crumbs ol{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none;min-width:0;white-space:nowrap}
+#crumbs li{display:flex;align-items:center}#crumbs li+li::before{content:"›";opacity:.6;margin:0 6px}
+#crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;display:block;opacity:.85}
+#crumbs a{color:#fff;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+#crumbs a:hover{text-decoration:underline}
+#crumbs .jump{display:flex;gap:12px;align-items:center;white-space:nowrap}
+#crumbs .cnt{opacity:.75;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#crumbs li:last-child,#crumbs .w{display:none}}
+.why{background:var(--navy);color:#fff;padding:14px 18px;margin-top:16px;max-width:none;border-left:8px solid var(--red)}
+.why p{margin:6px 0;max-width:70ch;font-size:16px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
 .era{background:var(--f);color:var(--b);padding:12px 14px;transform:skewX(-4deg)}
 .era>*{transform:skewX(4deg)}
@@ -116,6 +137,8 @@ details a,.credit a{color:inherit;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.r{opacity:1;transform:none}}
 </style></head><body>
 <div id="prog" aria-hidden="true"></div>
+<nav id="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="#intro">Neighborhood<span class="w">&nbsp;edition</span></a></li><li aria-current="location" id="crumbNow"></li></ol>
+ <div class="jump"><a href="#your-neighborhood">Your neighborhood</a><span class="cnt" id="crumbCnt"></span></div></nav>
 <main id="deck" tabindex="0" aria-label="Buffalo 311 Wrapped, story cards">
 
 <section id="intro" class="N"><div class="c two">
@@ -153,7 +176,9 @@ details a,.credit a{color:inherit;font-weight:800}
 <section id="biggest-day" class="W" style="--p:80%"><div class="c">
  <p class="k r">Your biggest listening day</p><h2 class="r">January 29. <span style="color:var(--red)">Plow on repeat.</span></h2>
  <p class="r" id="dayP"></p>
- <div class="r"><div id="cal"></div><p class="note">Every day of 2026. Pale = quiet, royal = busy, red = 500 or more requests.</p></div>
+ <div class="r calw"><div><div id="cal" role="group" aria-label="Calendar of 2026. Each square is a day; choose one to see what people asked for. Arrow keys move between days." aria-describedby="calN"></div>
+  <p class="note" id="calN">Every day of 2026. Pale = quiet, royal = busy, red = 500 or more requests. Tap a day to see what was on.</p></div>
+  <div class="dayd" id="dayD" aria-live="polite"></div></div>
 </div></section>
 
 <section id="eras" class="R" style="--p:72%"><div class="c">
@@ -205,6 +230,14 @@ details a,.credit a{color:inherit;font-weight:800}
  <div class="g r" id="hst"></div>
 </div></section>
 
+<section id="your-diff" class="W" style="--p:82%"><div class="c">
+ <p class="k r"><span class="hn"></span> vs the rest of Buffalo</p>
+ <h2 class="r" id="dfH"></h2>
+ <div class="col r"><div><h3>Asks for more often</h3><div id="dfMore"></div></div><div><h3>Asks for less often</h3><div id="dfLess"></div></div></div>
+ <div class="why r"><p id="dfFix"></p><p id="dfWhy"></p></div>
+ <p class="note r">Measured against every request outside <span class="hn"></span>, not the city total, so it isn't compared with itself. Rates are shares of each area's own requests, so a big neighborhood and a small one compare fairly here.</p>
+</div></section>
+
 <section id="your-card" class="N" style="--p:70%"><div class="c">
  <div class="card r"><h3><span class="hn"></span> 311 Wrapped 2026</h3><dl id="hsum"></dl></div>
  <div class="r"><button class="btn" id="hcopy">Copy my neighborhood's Wrapped</button> <span id="hcopied" role="status"></span></div>
@@ -236,7 +269,10 @@ details a,.credit a{color:inherit;font-weight:800}
 const D=window.W,H=window.H,$=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const lab={'Replacement Garbage Totes Request':'Replacement garbage tote','Garbage Missed Pick Up':'Missed garbage pickup','Housing or Building Violations(Exterior)':'Housing violation, exterior','Housing or Building Violations(Interior)':'Housing violation, interior','General Parking Issue(s)':'Parking issue','Pothole Issue':'Pothole','Sweeper Request':'Street sweeper','Illegal Dumping Curb':'Illegal dumping at curb','Illegal Dumping Private Property / Vacant Lot':'Illegal dumping on a lot','Illegal Dumping Street':'Illegal dumping in street','Street Paving Request':'Street paving','Leaves / Lawn Debris':'Leaves and yard debris','Missed Pickup; 3 Piece Large Trash':'Missed large trash (3 piece)','Missed Pickup; 2 Piece Large Trash':'Missed large trash (2 piece)','Sign Maintenance':'Sign maintenance','Sign Issue':'Sign issue','Order Additional or Change Current Totes':'Order or change totes','Sewer Issue':'Sewer issue','Report Flooding':'Flooding report','Street Snow Plowing Request':'Snow plowing','Tree Planting Request':'Tree planting','City Parks Issue':'City parks issue','Signal Out or Flashing':'Traffic signal out','Street Salting Request':'Street salting','Trash Ordinance Violation':'Trash ordinance violation','Buffalo Water Testing Request':'Water testing','Homeless Concern (Quality of Life Issue)':'Homelessness concern','Weather Emergency Trash Pick Up - 9/3/2026 Event':'Sept 3 storm trash pickup','Board Up request':'Board-ups','BMHA Issue':'Housing Authority issues','Signal Timing Issue in City of Buffalo':'Signal timing','Vacant Lot Cutting':'Vacant lot mowing','Excessive Noise':'Excessive noise','High Grass/Weeds':'High grass and weeds','Recycling Missed Pick Up':'Missed recycling pickup','Neighborhood Traffic Calming':'Traffic calming','Sidewalk Snow/Ice Removal Inspection':'Sidewalk snow and ice'};
+const lab={'Replacement Garbage Totes Request':'Replacement garbage tote','Garbage Missed Pick Up':'Missed garbage pickup','Housing or Building Violations(Exterior)':'Housing violation, exterior','Housing or Building Violations(Interior)':'Housing violation, interior','General Parking Issue(s)':'Parking issue','Pothole Issue':'Pothole','Sweeper Request':'Street sweeper','Illegal Dumping Curb':'Illegal dumping at curb','Illegal Dumping Private Property / Vacant Lot':'Illegal dumping on a lot','Illegal Dumping Street':'Illegal dumping in street','Street Paving Request':'Street paving','Leaves / Lawn Debris':'Leaves and yard debris','Missed Pickup; 3 Piece Large Trash':'Missed large trash (3 piece)','Missed Pickup; 2 Piece Large Trash':'Missed large trash (2 piece)','Sign Maintenance':'Sign maintenance','Sign Issue':'Sign issue','Order Additional or Change Current Totes':'Order or change totes','Sewer Issue':'Sewer issue','Report Flooding':'Flooding report','Street Snow Plowing Request':'Snow plowing','Tree Planting Request':'Tree planting','City Parks Issue':'City parks issue','Signal Out or Flashing':'Traffic signal out','Street Salting Request':'Street salting','Trash Ordinance Violation':'Trash ordinance violation','Buffalo Water Testing Request':'Water testing','Homeless Concern (Quality of Life Issue)':'Homelessness concern','Weather Emergency Trash Pick Up - 9/3/2026 Event':'Sept 3 storm trash pickup','Board Up request':'Board-ups','BMHA Issue':'Housing Authority issues','Signal Timing Issue in City of Buffalo':'Signal timing','Vacant Lot Cutting':'Vacant lot mowing','Excessive Noise':'Excessive noise','High Grass/Weeds':'High grass and weeds','Recycling Missed Pick Up':'Missed recycling pickup','Neighborhood Traffic Calming':'Traffic calming','Sidewalk Snow/Ice Removal Inspection':'Sidewalk snow and ice',
+'Shopping Carts (Impact Team)':'Shopping carts','PW Ongoing Construction Issue':'Construction site issue','Fallen Tree, split tree, hanging limb':'Fallen or split tree','Police Issue (Other)':'Police issue, other','Privately Owned Property, Abandoned Vehicle':'Abandoned vehicle on private property','Dog Animal Control Issue':'Dog control','Rodent Control Issue':'Rodents','Dead Animal Removal Request':'Dead animal removal','Damaged or Missing Street Light Pole':'Damaged streetlight pole','Streetlight(s) Issues':'Streetlight issue','Sidewalk(s) Repair Request':'Sidewalk repair','Recycling Tote Deliver':'Recycling tote delivery','Recycling Tote Replace':'Recycling tote replacement','Tree Pruning Request':'Tree pruning','Bulk Trash Issue':'Bulk trash','Street Snow Plowing Issue':'Snow plowing issue','Speeding Issue(s)':'Speeding','Quality of Life Issue (Other)':'Quality of life, other','Heating or A/C Issues(Interior)':'Heating or A/C','Graffiti Private Property':'Graffiti on private property','Buffalo Water Service Request':'Water service','Pavement Marking Issue':'Pavement markings','ATV and or Dirt Bike':'ATVs and dirt bikes','Tree Other':'Tree issue, other','Damaged or Missing Street Signs':'Street sign'};
+// what a request type is, where the name alone doesn't say why it would cluster
+const ctx={'Weather Emergency Trash Pick Up - 9/3/2026 Event':'a one-off type for cleanup after the Sept 3 storm','BMHA Issue':'Buffalo Municipal Housing Authority properties, so these gather where its housing is'};
 const L=t=>lab[t]||t,pct=(a,b)=>Math.round((b/a-1)*100);
 const last=new Date(D.last+'T12:00:00'),lastS=mon[last.getMonth()]+' '+last.getDate();
 const days=Object.keys(D.daily).length,top=Object.entries(D.daily).sort((a,b)=>b[1]-a[1])[0];
@@ -266,9 +302,28 @@ $('pl').innerHTML=D.top.slice(0,5).map(([t,n],i)=>`<span class="n">${i+1}</span>
 
 $('dayP').textContent=`${f(top[1])} requests in one day, ${f(D.storm.jan29plow)} of them for a plow. The storm week, Jan 26 to 29, brought ${f(D.storm.jan2629)}.`;
 {const col=v=>v==null?'#eef2fa':v>=500?'#c60c30':v>=330?'#041a4d':v>=200?'#00338d':v>=60?'#7f9fdc':'#dbe6fb';
+const wdn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],keys=Object.keys(D.daily).sort();
+// a typical day: the median total for that weekday across the year
+const med=a=>{a=[...a].sort((x,y)=>x-y);const k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
+const typ=wdn.map((_,w)=>med(keys.filter(k=>new Date(k+'T12:00:00').getDay()===w).map(k=>D.daily[k])));
 $('cal').innerHTML=mon.map((m,i)=>{const n=new Date(2026,i+1,0).getDate(),off=new Date(2026,i,1).getDay();let h='<i style="visibility:hidden"></i>'.repeat(off);
- for(let d=1;d<=n;d++){const v=D.daily[`2026-${String(i+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`];h+=`<i style="--c:${col(v)}" title="${m} ${d}: ${v==null?'no data':f(v)}"></i>`}
- return `<div class="m">${m}<div>${h}</div></div>`}).join('');}
+ for(let d=1;d<=n;d++){const k=`2026-${String(i+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,v=D.daily[k];
+  h+=v==null?`<i style="--c:${col(v)}" title="${m} ${d}: no data yet"></i>`:`<button type="button" data-d="${k}" tabindex="-1" aria-pressed="false" style="--c:${col(v)}" aria-label="${m} ${d}: ${f(v)} requests"></button>`}
+ return `<div class="m">${m}<div>${h}</div></div>`}).join('');
+const btns=[...$('cal').querySelectorAll('button')];let sel=-1;
+const pick=(i,focus)=>{if(i<0||i>=btns.length)return;if(sel>=0){btns[sel].tabIndex=-1;btns[sel].setAttribute('aria-pressed','false')}
+ sel=i;const b=btns[i],k=b.dataset.d,v=D.daily[k],dt=new Date(k+'T12:00:00'),w=dt.getDay(),x=v/typ[w];
+ b.tabIndex=0;b.setAttribute('aria-pressed','true');if(focus)b.focus();
+ const vs=x>=1.15?`${x.toFixed(x>=10?0:1)}× a typical ${wdn[w]}`:x<=.87?`${Math.round((1-x)*100)}% below a typical ${wdn[w]}`:`about a typical ${wdn[w]}`,hd=D.dayhood[k];
+ $('dayD').innerHTML=`<small>${wdn[w]}</small><span class="x">${mon[dt.getMonth()]} ${dt.getDate()}</span><b>${f(v)} requests</b>, ${vs} (${f(typ[w])}).
+  <ol>${(D.daytop[k]||[]).map(([t,n])=>`<li>${esc(L(t))}: ${f(n)}</li>`).join('')}</ol>${hd?`<small>Busiest neighborhood: ${esc(hd[0])} (${f(hd[1])})</small>`:''}
+  <div class="dn"><button type="button" data-s="-1"${i?'':' disabled'}>‹ Day before</button><button type="button" data-s="1"${i<btns.length-1?'':' disabled'}>Day after ›</button></div>`};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b)pick(btns.indexOf(b))};
+$('dayD').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)pick(sel+ +b.dataset.s)};
+// one tab stop for the whole calendar; arrows move by day, up and down by week
+$('cal').onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-sel,End:btns.length-1-sel}[e.key];if(s==null)return;
+ e.preventDefault();e.stopPropagation();pick(Math.max(0,Math.min(btns.length-1,sel+s)),true)};
+pick(btns.findIndex(b=>b.dataset.d===top[0]));}
 
 {const S=Object.fromEntries(D.season),sum=(k,a,b)=>S[k].slice(a,b).reduce((x,y)=>x+y,0);
 $('era').innerHTML=[['Jan – Feb','Lake Effect Era',sum('Snow plowing',0,2),'plow requests'],['Mar – Apr','Pothole Spring',sum('Potholes',2,4),'pothole reports'],['May – Aug','Tall Grass Summer',sum('High grass',4,8),'high-grass complaints'],['Oct – Dec','The Leaf Drop',sum('Leaves & yard debris',9,12),'leaf and yard-debris requests']].map(([d,n,v,t],i)=>`<div class="era" style="animation-delay:${.15+i*.15}s"><small>${d}</small><div class="x">${n}</div><b>${f(v)}</b> ${t}</div>`).join('');}
@@ -296,6 +351,22 @@ let hood=hoods[0].name;try{const s=localStorage.getItem('b311hood');if(byName[s]
 $('hd').innerHTML=hoods.filter(h=>h.sig&&h.n>=1500).sort((a,b)=>b.sig[1]-a.sig[1]).slice(0,9).map(h=>`<button data-h="${esc(h.name)}"><small>${esc(h.name)}</small><span class="x">${h.sig[1]}×</span><b>${esc(L(h.sig[0]))}</b></button>`).join('');
 $('hood').innerHTML=[...hoods].sort((a,b)=>a.name.localeCompare(b.name)).map(h=>`<option>${esc(h.name)}</option>`).join('');
 let HS=[];
+// Why a neighborhood's fixes run faster or slower than the rest of the city. Two causes, from build_hoods.py:
+// h.mix  - how long its kinds of request take, rated at the rest of the city's speed (1.3 = 30% longer kinds)
+// h.pace - like for like: the same kinds of request, here vs elsewhere (0.87 = 13% faster)
+// Returns [headline, explanation].
+const pace=h=>{const n=h.name,gap=h.med-h.rest.med,mp=Math.round((h.mix-1)*100),pp=Math.round((h.pace-1)*100);
+ const mixS=Math.abs(mp)<5?`Its mix of requests takes about as long as the rest of the city's`:`${Math.abs(pp)<5?"It's the mix":'Part of it is the mix'}: ${n} asks for the kinds of fix that take ${Math.abs(mp)}% ${mp>0?'longer':'less time'} anywhere in the city`;
+ const paceS=Math.abs(pp)<5?`like for like, the same kinds of request closed at about the same speed here as elsewhere.`:`like for like, the same kinds of request closed ${Math.abs(pp)}% ${pp>0?'slower':'faster'} here than elsewhere.`;
+ const why=`${mixS}, and ${paceS}`;
+ if(Math.abs(gap)<.3)return[`Fixes run about the city's pace.`,why];
+ const slow=gap>0,lm=Math.log(h.mix),lp=Math.log(h.pace),agree=v=>(slow?v>0:v<0)&&Math.abs(v)>=Math.log(1.05);
+ // the cause that pushes the same way as the gap by at least 5%, and pushes harder, gets the headline
+ const lead=agree(lm)&&(!agree(lp)||Math.abs(lm)>=Math.abs(lp))?'mix':agree(lp)?'pace':null;
+ const H=lead==='mix'?(slow?'Slower fixes, mostly because of what it asks for.':'Faster fixes, mostly because it asks for quicker jobs.')
+  :lead==='pace'?(slow?'Slower fixes, even on the same kinds of request.':'Faster fixes, even on the same kinds of request.')
+  :(slow?'A slower typical fix, though like for like it keeps pace.':'A faster typical fix, though like for like it keeps pace.');
+ return[H,why]};
 const setHood=n=>{if(!byName[n])return;hood=n;const h=byName[n];$('hood').value=n;try{localStorage.setItem('b311hood',n)}catch(e){}
  document.querySelectorAll('.hn').forEach(e=>e.textContent=n);
  $('hoodN').textContent=`${n}: ${f(h.n)} requests this year, mostly in the ${h.district} council district.`;
@@ -304,9 +375,16 @@ const setHood=n=>{if(!byName[n])return;hood=n;const h=byName[n];$('hood').value=
  $('hrank').textContent=`${n} ranked #${h.rank} of ${hoods.length} neighborhoods for requests, with ${f(h.n)}. That's ${(h.n/D.total*100).toFixed(1)}% of the city's total.`;
  $('hsigH').textContent=h.sig?`Your signature track: ${L(h.sig[0])}.`:'No single signature track.';
  $('hsigP').textContent=h.sig?`${n} filed it ${f(h.sig[2])} times, ${h.sig[1]} times the citywide rate.`:'';
- const cm=D.median_h/24,df=h.med-cm,sp=Math.abs(df)<.15?'about the city pace':df<0?`${Math.abs(df).toFixed(1)} days faster than the city`:`${df.toFixed(1)} days slower than the city`;
- $('hst').innerHTML=[['Biggest day',dstr(h.day[0]),`${f(h.day[1])} requests`],['Typical fix time',h.med.toFixed(1)+' days',sp],['Closed so far',Math.round(h.closed*100)+'%',`city: ${Math.round(D.closed*100)}%`]].map(([a,b,c])=>`<div class="era"><small>${a}</small><div class="x">${b}</div>${c}</div>`).join('');
- HS=[['Requests',`${f(h.n)} (#${h.rank} of ${hoods.length})`],['Top request',`${L(h.top[0][0])}, ${f(h.top[0][1])}`],['Biggest day',`${dstr(h.day[0])}, ${f(h.day[1])}`],['Typical fix time',h.med.toFixed(1)+' days'],...(h.sig?[['Signature',`${L(h.sig[0])}, ${h.sig[1]}×`]]:[])];
+ const R=h.rest,df=h.med-R.med,sp=Math.abs(df)<.15?'about the same as the rest of the city':df<0?`${Math.abs(df).toFixed(1)} days faster than the rest of the city (${R.med.toFixed(1)})`:`${df.toFixed(1)} days slower than the rest of the city (${R.med.toFixed(1)})`;
+ $('hst').innerHTML=[['Biggest day',dstr(h.day[0]),`${f(h.day[1])} requests`],['Typical fix time',h.med.toFixed(1)+' days',sp],['Closed so far',Math.round(h.closed*100)+'%',`rest of the city: ${Math.round(R.closed*100)}%`]].map(([a,b,c])=>`<div class="era"><small>${a}</small><div class="x">${b}</div>${c}</div>`).join('');
+ // vs the rest of the city: what it asks for, and why its fixes run faster or slower
+ const dfx=v=>v>=10?Math.round(v):v.toFixed(1);
+ $('dfMore').innerHTML=h.more.map(([t,r,c,a])=>{const why=[ctx[t],a>=.25?`${Math.round(a*100)}% of them from one location`:''].filter(Boolean).join('; ');
+  return `<div class="rw"><span>${esc(L(t))}<br><small>${f(c)} requests${why?' · '+esc(why):''}</small></span><b style="color:var(--red)">${dfx(r)}×</b></div>`}).join('');
+ $('dfLess').innerHTML=h.less.map(([t,r])=>`<div class="rw"><span>${esc(L(t))}<br><small>${r===0?'none at all':r>=.5?`about ${Math.round((1-r)*100)}% less often`:`about 1/${Math.round(1/r)} as often`}</small></span><b style="color:var(--royal)">${r===0?'0':dfx(r)+'×'}</b></div>`).join('');
+ const [hh,why]=pace(h);$('dfH').textContent=hh;$('dfWhy').textContent=why;
+ $('dfFix').textContent=`Typical fix time: ${h.med.toFixed(1)} days here, ${R.med.toFixed(1)} in the rest of the city. ${n} is ${(R.share*100).toFixed(1)}% of all requests and closed ${Math.round(h.closed*100)}% of them (rest of the city: ${Math.round(R.closed*100)}%).`;
+ HS=[['Requests',`${f(h.n)} (#${h.rank} of ${hoods.length})`],['Top request',`${L(h.top[0][0])}, ${f(h.top[0][1])}`],['Biggest day',`${dstr(h.day[0])}, ${f(h.day[1])}`],['Typical fix time',`${h.med.toFixed(1)} days (rest of city ${R.med.toFixed(1)})`],...(h.sig?[['Signature',`${L(h.sig[0])}, ${h.sig[1]}×`]]:[])];
  $('hsum').innerHTML=HS.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  window.claude?.hot?.snapshot?.(()=>({hood}))};
 $('hood').onchange=e=>setHood(e.target.value);
@@ -316,7 +394,7 @@ $('code').innerHTML=[['T','Tote-loyal',f(D.top[0][1])+' plays'],['O','Office hou
 
 const S=[['Total plays',f(D.total)+' (+'+yo+'%)'],['Top artist','The Tote, '+f(D.top[0][1])],['Biggest day','Jan 29, '+f(top[1])],['Filed in office hours',Math.round(D.office.share*100)+'%'],['Typical fix time',(D.median_h/24).toFixed(1)+' days'],['Top climber','Snow plowing, +'+pct(D.storm.plow25,D.storm.plow26)+'%'],['Personality','TOSS: The Tote Collector']];
 $('sum').innerHTML=S.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
-$('fine').innerHTML=[`Covers requests created Jan 1 to ${lastS}, 2026. Later days weren't in the data yet, so December looks light.`,`"Plays" are 311 service requests. Year-over-year compares the same window in 2025 (${f(D.prev_same)} requests).`,`Includes ${f(D.dups)} requests the city flagged as duplicates.`,`The feed's timestamps are UTC; converted to Eastern time here.`,`Time-of-day figures show when requests were logged. The sharp 8:30am and 4:30pm edges on weekdays look like a staffed phone line; the data has no field for how a request came in.`,`Fix times use created and closed dates; ${Math.round(D.closed*100)}% of requests were closed. Open ones are left out of medians.`,`Missed large-trash pickups were split into two types in 2026. Combined they were flat (${f(D.largetrash[0])} → ${f(D.largetrash[1])}), so they aren't shown as a drop.`,`Neighborhoods are the city's planning neighborhoods with at least 300 requests (${hoods.length} of them). Counts are raw totals, not per resident, so bigger neighborhoods rank higher.`,`Signature tracks leave out two placeholder parks addresses on Massachusetts Ave and need at least 40 requests.`].map(t=>`<li>${t}</li>`).join('');
+$('fine').innerHTML=[`Covers requests created Jan 1 to ${lastS}, 2026. Later days weren't in the data yet, so December looks light.`,`"Plays" are 311 service requests. Year-over-year compares the same window in 2025 (${f(D.prev_same)} requests).`,`Includes ${f(D.dups)} requests the city flagged as duplicates.`,`The feed's timestamps are UTC; converted to Eastern time here.`,`Time-of-day figures show when requests were logged. The sharp 8:30am and 4:30pm edges on weekdays look like a staffed phone line; the data has no field for how a request came in.`,`Fix times use created and closed dates; ${Math.round(D.closed*100)}% of requests were closed. Open ones are left out of medians.`,`Missed large-trash pickups were split into two types in 2026. Combined they were flat (${f(D.largetrash[0])} → ${f(D.largetrash[1])}), so they aren't shown as a drop.`,`Neighborhoods are the city's planning neighborhoods with at least 300 requests (${hoods.length} of them). Counts are raw totals, not per resident, so bigger neighborhoods rank higher.`,`Signature tracks leave out two placeholder parks addresses on Massachusetts Ave and need at least 40 requests.`,`"Vs the rest of Buffalo" compares each neighborhood with every request outside it. "Asks for more often" needs at least 40 requests of that type; "less often" covers types that are at least 1% of requests elsewhere.`,`The fix-time explanation has two parts. The mix rates each closed request at the rest of the city's typical time for its type and compares the averages, so it shows whether a neighborhood asks for quick or slow jobs. Like for like compares each request's actual time with that typical time, here and elsewhere.`].map(t=>`<li>${t}</li>`).join('');
 const cp=(t,el)=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>el.textContent='Copied',()=>el.textContent='Copy was blocked here');
 $('copy').onclick=()=>cp('Buffalo 311 Wrapped 2026\n'+S.map(([a,b])=>a+': '+b).join('\n')+'\nSource: data.buffalony.gov',$('copied'));
 $('hcopy').onclick=()=>cp(hood+' 311 Wrapped 2026\n'+HS.map(([a,b])=>a+': '+b).join('\n')+'\nSource: data.buffalony.gov',$('hcopied'));
@@ -325,13 +403,14 @@ const deck=$('deck'),cards=[...deck.children],still=matchMedia('(prefers-reduced
 $('prog').innerHTML=cards.map(()=>'<i></i>').join('');const segs=[...$('prog').children];let cur=-1;
 const count=el=>{const to=N[el.dataset.n],dp=+el.dataset.d||0,fmt=v=>dp?v.toFixed(dp):f(v);if(still){el.textContent=fmt(to);return}
  const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1300),e=1-(1-p)**3;el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const show=i=>{if(i===cur)return;cur=i;segs.forEach((s,j)=>s.classList.toggle('d',j<=i));$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;$('hint').style.display=i?'none':'';
+const crumb={intro:'Press play',plays:'Total plays',genres:'Top genre','top-artist':'Top artist','top-songs':'Top songs','biggest-day':'Biggest day',eras:'Eras',clock:'Listening clock',tempo:'Tempo',charts:'The charts','sound-towns':'Sound towns','your-neighborhood':'Pick your neighborhood','your-top':'Your top three','your-stats':'Your stats','your-diff':'Vs the rest of Buffalo','your-card':'Your card',personality:'Personality',summary:'Summary'};
+const show=i=>{if(i===cur)return;cur=i;$('crumbNow').textContent=crumb[cards[i].id]||'';$('crumbCnt').textContent=`${i+1} / ${cards.length}`;segs.forEach((s,j)=>s.classList.toggle('d',j<=i));$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;$('hint').style.display=i?'none':'';
  const c=cards[i];if(!c.classList.contains('on')){c.classList.add('on');c.querySelectorAll('[data-n]').forEach(count)}
  if(location.hash.slice(1)!==c.id)history.replaceState(null,'','#'+c.id)};
 function go(i,jump){i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft,behavior:jump||still?'auto':'smooth'})}
 deck.addEventListener('scroll',()=>show(Math.round(deck.scrollLeft/deck.clientWidth)),{passive:true});
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||(e.key===' '&&e.target.closest('a,button,summary')))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 deck.addEventListener('click',e=>{if(e.target.closest('a,button,summary,details,select,label'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
 const fromHash=()=>{const i=cards.findIndex(c=>c.id===location.hash.slice(1));if(i>=0&&i!==cur){go(i,true);show(i)}};
 addEventListener('hashchange',fromHash);addEventListener('resize',()=>go(cur,true));
