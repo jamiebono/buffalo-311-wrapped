@@ -6,19 +6,20 @@ Open `index.html` in a browser to choose an edition. Each page is self-contained
 
 ## Two versions
 
-- **Original** (`index.html`): 14 cards in a bright multi-color style.
+- **Original** (`classic/index.html`): 14 cards in a bright multi-color style.
 - **Neighborhood edition** (`v2/index.html`): red, white and royal blue, full music framing (top artist, eras, sound towns), plus a pick-your-neighborhood section covering 35 neighborhoods.
 
-The opening card highlights the neighborhood edition and links to both stories. Each story's final card links to the other edition.
+The landing page highlights the neighborhood edition and links to both stories. Each story's final card links to the other edition. Old links to classic cards redirect to the corresponding card, except `#intro`, which opens the chooser.
 
 With GitHub Pages on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`), they are served at
-`https://jamiebono.github.io/buffalo-311-wrapped/` and `https://jamiebono.github.io/buffalo-311-wrapped/v2/`.
+`https://jamiebono.github.io/buffalo-311-wrapped/` (chooser), `https://jamiebono.github.io/buffalo-311-wrapped/classic/` and `https://jamiebono.github.io/buffalo-311-wrapped/v2/`.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `index.html`, `v2/index.html` | The finished pages (built from `src/` + `data/`) |
+| `index.html` | Landing page for both editions |
+| `classic/index.html`, `v2/index.html` | The finished stories (built from `src/` + `data/`) |
 | `src/page.html`, `src/page_v2.html` | Page sources, with placeholders for the JSON |
 | `data/y2026.csv` | Every request created Jan 1 – Dec 18, 2026 (84,718 rows) |
 | `data/y2025.csv` | Every 2025 request, for year-over-year comparison |
@@ -51,7 +52,7 @@ cd scripts && python3 build.py && python3 build_hoods.py && python3 build_pages.
 node scripts/export_social.js
 node scripts/export_social.js v2/index.html social/royal your-neighborhood,your-top,your-stats,your-card
 (cd scripts && python3 export_pdf.py)
-node scripts/export_video.js index.html social/video/buffalo-311-wrapped-classic.mp4
+node scripts/export_video.js classic/index.html social/video/buffalo-311-wrapped-classic.mp4
 node scripts/export_video.js v2/index.html social/video/buffalo-311-wrapped-royal.mp4 your-neighborhood,your-top,your-stats,your-card
 ```
 

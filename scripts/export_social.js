@@ -3,7 +3,7 @@
 //   node scripts/export_social.js [page.html] [output folder] [comma-separated card ids to skip]
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 (async()=>{
-  const root=path.resolve(__dirname,'..'),page=path.resolve(process.argv[2]||path.join(root,'index.html')),out=path.resolve(process.argv[3]||path.join(root,'social')),skip=(process.argv[4]||'').split(',').filter(Boolean);fs.mkdirSync(out,{recursive:true});
+  const root=path.resolve(__dirname,'..'),page=path.resolve(process.argv[2]||path.join(root,'classic/index.html')),out=path.resolve(process.argv[3]||path.join(root,'social')),skip=(process.argv[4]||'').split(',').filter(Boolean);fs.mkdirSync(out,{recursive:true});
   const b=await chromium.launch();
   const css=`#prog,nav,#hint,.btn,details,#copied{display:none!important}
    section{padding:34px 34px 54px!important}
